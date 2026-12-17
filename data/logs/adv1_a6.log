@@ -1,0 +1,3 @@
+=== ADV TEST 1: PSD TAMPER (-1e-6 * I on dense_sos2_1.txt) ===
+Checking that the matrices are positive semidefinite...The matrix Any[:sos2, 1] was not positive definite
+ADV_TEST_1_PSD_TAMPER ok=false (EXPECTED false) elapsed=233.76s

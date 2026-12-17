@@ -1,0 +1,1 @@
+TAMPER_EXIT_CODES: pd=1 res=1 meta_mismatch=1 zonal_poison_manifest=1 zonal_poison_ambient=1 extra_files_358=1 dup_flag=1

@@ -1,0 +1,368 @@
+\documentclass[11pt,a4paper]{article}
+
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
+\pdftrailerid{}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage{microtype}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={An Exact Four-Point Semidefinite Proof of A(6, arccos(1/3)) <= 33},
+  pdfauthor={Kristoffer Selberg}
+}
+
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\sloppy
+
+\newcommand{\code}[1]{\nolinkurl{#1}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+
+\title{An Exact Four-Point Semidefinite Proof of $A(6, \arccos(1/3)) \le 33$}
+
+\author{
+  Kristoffer Selberg\thanks{Independent Researcher. Email: \texttt{kselberg@alumni.princeton.edu}. ORCID: \url{https://orcid.org/0009-0007-7995-7655}}
+}
+
+\date{December 16, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We prove that $A(6, \arccos(1/3)) \le 33$: any spherical code on $S^5 \subset \RR^6$ with pairwise inner products at most $1/3$ has at most $33$ elements. This improves Tomar's bound of $34$ and, with the $32$-point construction of van Lint and Seidel, leaves only $32 \le A(6, \arccos(1/3)) \le 33$. The maximum local kissing degree attainable over all seven-dimensional kissing configurations therefore satisfies $32 \le \Delta_7 \le 33$. Using the symmetry-reduced four-point Lasserre level $t = 2$ hierarchy at degrees $(14, 20, 20)$, we construct an exact rational dual certificate certifying $|C| \le 3399/100 < 34$. We check symmetry of all $138$ blocks exactly over $\QQ$, certify strict positive definiteness by Arb ball Cholesky, and verify all four polynomial identities over $\QQ$ via global-LCM integer accumulation. The certificate, open verifier, logs, and scripts to rebuild the manuscript and regenerate all $490$ zonal tables (a consolidated script, not itself rerun end-to-end) are archived for open release; a separate Julia command verifies the polynomial identities.
+\end{abstract}
+
+\smallskip
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 52C17; Secondary 90C22.
+
+\noindent\textbf{Keywords.} Spherical codes, local kissing degree, Lasserre hierarchy, semidefinite programming, exact rational certificate.
+
+\section{Introduction}
+\label{sec:intro}
+
+A spherical code $C \subset S^{n-1}$ with minimal angular separation $\theta \in (0, \pi]$ satisfies $x \cdot y \le \cos\theta$ for all distinct $x, y \in C$. Determining the maximum cardinality $A(n, \theta)$ is a fundamental problem in discrete geometry and coding theory \cite{EricsonZinoviev2001}. The angle $\theta = \pi/3$ ($\cos\theta = 1/2$) gives the kissing number $\tau_n = A(n, \pi/3)$, solved exactly only for $n \in \{1, 2, 3, 4, 8, 24\}$ \cite{SchuttevanDerWaerden1953,OdlyzkoSloane1979,Levenshtein1979,Musin2008} (with uniqueness of the $D_4$ kissing configuration proved in \cite{deLaatLeijenhorstdeMuinckKeizer2024}). The companion angle $\theta = \arccos(1/3)$ governs local contacts in kissing configurations: for any fixed $x$ in a kissing configuration $X \subset S^{n-1}$, normalized projection of distinct neighbors $y, z \in X \setminus \{x\}$ contacting $x$ onto the tangent hyperplane $x^\perp \cong \RR^{n-1}$ yields a spherical code on $S^{n-2}$ of minimal angle at least $\arccos(1/3)$ \cite{DostertdeLaatMoustrou2021,Tomar2026v3} (see \cite[Corollary~1.3]{Tomar2026Hexagon} for the general local-degree equivalence).
+
+In dimension $n = 6$ at $\cos\theta = 1/3$, the $16$ equiangular lines of van Lint and Seidel \cite{vanLintSeidel1966} yield $32$ antipodal unit vectors on $S^5$ with pairwise inner products in $\{-1, -1/3, 1/3\}$, giving the lower bound $A(6, \arccos(1/3)) \ge 32$. Equivalently, the $E_7$ root system in $\RR^7$ realizes the lower bound $32$ for the maximum local kissing degree $\Delta_7$: each root has $32$ neighbors at angle $\pi/3$, whose normalized tangent-hyperplane projections recover the $32$-point van Lint--Seidel code on $S^5$. This $32$-point code is listed as conjecturally optimal in Cohn, de Laat, and Leijenhorst \cite[Table~6.1]{CohndeLaatLeijenhorst2024}; in Cohn's Table of Spherical Codes \cite{CohnSphericalCodesArchive}, the best known $33$-point code on $S^5$ (Jeffrey Wang \cite{Wang2009}, minimal polynomial $20x^2 - 4x - 1$) achieves maximal inner product $(1+\sqrt{6})/10 \approx 0.344949 > 1/3$.
+
+On the upper-bound side, classical two-point Delsarte linear programming \cite{DelsarteGoethalsSeidel1977} yields $A(6, \arccos(1/3)) \le 37$ \cite[Table~5.2]{BachocVallentin2008}. Our reproduction suite independently certifies a feasible exact rational degree-$7$ polynomial over $\QQ$---with normalized Gegenbauer coefficients $1$ at degree $0$ and $(5{,}412{,}081,\, 11{,}319{,}162,\, 12{,}759{,}133,\, 6{,}510{,}070,\, 659{,}436)/10^6$ at degrees $1, 2, 3, 4, 7$, searched within cutoff $20$ and verified over $[-1, 1/3]$ in a degree-$20$ Bernstein basis across $13$ subintervals---proving the exact feasible bound $18{,}829{,}941/500{,}000 = 37.659882$ (distinct from the numerical optimum $\approx 37.6595$ of the $4{,}000$-node, degree-$20$ discretized grid LP, whose unbuffered fit can be positive up to $\approx 4.8 \times 10^{-7}$ between grid nodes). Three-point Bachoc--Vallentin semidefinite programming \cite[Table~5.2]{BachocVallentin2008} lowers the bound to $A(6, \arccos(1/3)) \le 35$ (see also \cite{MittelmannVallentin2010,MachadodeOliveiraFilho2018} for high-accuracy and symmetry-reduced three-point SDP computations).
+
+Most recently, Tomar \cite{Tomar2026Hexagon,Tomar2026v3} applied the symmetry-reduced four-point Lasserre level $t = 2$ hierarchy of de Laat, Leijenhorst, and de Muinck Keizer \cite{deLaatLeijenhorstdeMuinckKeizer2024} to both kissing numbers and $\cos\theta = 1/3$ spherical codes: at degrees $(d_1, d_2, d_3) = (14, 20, 20)$, Tomar proved $\tau_5 \le 43$, $\tau_6 \le 76$, and $\tau_7 \le 132$, while for $\cos\theta = 1/3$ (originally announced on October~23, 2026 \cite{Tomar2026Cos13} and incorporated into release \texttt{v3} \cite{Tomar2026v3,Tomar2026Hexagon}), Tomar proved $A(4, \arccos(1/3)) = 14$ and $A(5, \arccos(1/3)) \le 22$ at $(12, 12, 12)$ and stopped dimension $6$ at $(14, 16, 16)$ (numerical SDP objective $34.2444$, exact rational certificate $349/10$), establishing $A(6, \arccos(1/3)) \le 34$. Tomar also checked all six certificates in Lean~4 conditional on the positive semidefiniteness of the zonal kernels \cite[\S 9]{Tomar2026v3} (the Hexagon preprint \cite[\S 9]{Tomar2026Hexagon} covers five of the six, omitting $\tau_6 \le 76$, and documents the repeated-pair singleton convention). Independently, on December~12, 2026, Kremer \cite{Kremer2026} reported standalone C11-verified four-point level $t = 2$ SOS kissing-number bounds $\tau_6 \le 75$ and $\tau_7 \le 130$ at $(16, 20, 20)$ for $\cos\theta = 1/2$ with an additional two-pole cone, leaving the $\cos\theta = 1/3$ spherical-code bound $A(6, \arccos(1/3))$ unchanged at $34$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_hero_a6_bounds.pdf}
+  \caption{(a) Historical upper-bound progression for $A(6, \arccos(1/3))$ (equivalently the seven-dimensional maximum local kissing degree $\Delta_7$). Solid bars denote certified integer upper bounds (with our new exact bound $\le 33$ in red); the hatched dashed bar at $34.04518$ separates our uncertified numerical $(14,18,18)$ diagnostic run from certified bounds. White circles mark numerical SDP objectives ($34.2444$, $34.0451807$, and $33.9045267$), and the orange diamond marks our exact rational dual bound $3399/100$; the inset zooms near $34$ to show $33.99 < 34$ clearly below the prior bound. (b) Single-host stage timing breakdown of our archived uninterrupted global-LCM $\ZZ$ symbolic verification with the exact shipped verifier (\texttt{bf634cea...}) on \code{proof_a6_cos13_33.tgz} (prepared authenticated zonal tables; total $4{,}024.4\,\text{s}$ internal, \texttt{1:07:47} / $4{,}067\,\text{s}$ process wall clock, $248.87\,\text{GiB}$ kernel \texttt{VmHWM}, $0$ swaps). Here $79.9\,\text{s}$ is the Constraint~4 remainder after the five SOS batches and zonal operator, and $37.7\,\text{s}$ (\emph{Other}) combines $10.5\,\text{s}$ transforms, $3.12\,\text{s}$ global LCM, and $24.08\,\text{s}$ unitemized zonal authentication and overhead.}
+  \label{fig:hero}
+\end{figure}
+
+In this paper we advance the symmetry-reduced four-point Lasserre level $t = 2$ hierarchy for $n = 6$, $\cos\theta = 1/3$ from $(14, 16, 16)$ to $(14, 20, 20)$, establishing a new upper bound.
+
+\begin{theorem}
+\label{thm:a6}
+Any spherical code $C \subset S^5$ satisfying $x \cdot y \le 1/3$ for all distinct $x, y \in C$ has cardinality at most $3399/100$. Consequently,
+\[
+  32 \le A(6, \arccos(1/3)) \le 33.
+\]
+\end{theorem}
+
+\begin{corollary}[Maximum Local Kissing Degree in Seven Dimensions; cf.\ {\cite[Corollary~1.3]{Tomar2026Hexagon}}]
+\label{cor:contact}
+Let $\Delta_7$ denote the maximum local kissing degree over all seven-dimensional kissing configurations $X \subset S^6$, that is, the maximum number of points in $X$ at angular distance $\pi/3$ from a fixed point $x \in X$. Following \cite{DostertdeLaatMoustrou2021,Tomar2026Hexagon,Tomar2026v3}, $\Delta_7 = A(6, \arccos(1/3))$, and hence
+\[
+  32 \le \Delta_7 \le 33.
+\]
+\end{corollary}
+
+\begin{proof}
+Fix $x \in X$. Any distinct $y, z \in X \setminus \{x\}$ with $x \cdot y = x \cdot z = 1/2$ can be written uniquely as $y = \frac{1}{2}x + \frac{\sqrt{3}}{2}y'$ and $z = \frac{1}{2}x + \frac{\sqrt{3}}{2}z'$ with distinct unit vectors $y', z' \in S^5 \subset x^\perp$. Then $y \cdot z = \frac{1}{4} + \frac{3}{4}(y' \cdot z') \le \frac{1}{2}$ holds if and only if $y' \cdot z' \le \frac{1}{3}$. Thus the normalized projections form a spherical code on $S^5$ with maximal inner product at most $1/3$. Conversely, any such code $C \subset S^5$ lifts to the kissing configuration $\{x\} \cup \{\frac{1}{2}x + \frac{\sqrt{3}}{2}y' : y' \in C\} \subset S^6$ in which $x$ has $|C|$ contacts. Therefore $\Delta_7 = A(6, \arccos(1/3))$, and Theorem~\ref{thm:a6} yields $32 \le \Delta_7 \le 33$.
+\end{proof}
+
+Table~\ref{tab:bounds} and Figure~\ref{fig:hero}(a) summarize Theorem~\ref{thm:a6} and Corollary~\ref{cor:contact} alongside prior bounds. Beyond the geometric bound, we address a practical verification bottleneck for high-degree four-point rational certificates. Minimum-norm Dixon projection onto $11{,}172$ affine constraints produces rational matrix entries with denominators up to $36{,}752$ decimal digits. Direct verification in $\QQ[x_1,\dots,x_6]$ suffers severe row-LCM growth and multi-precision GCD overhead; at degree $20$ for $\cos\theta = 1/2$, Tomar reported $410$, $730$, and $720\,\text{GB}$ peak memory in dimensions $5$, $6$, and $7$ \cite{Tomar2026v3} ($410$ and $720\,\text{GB}$ in \cite{Tomar2026Hexagon}).
+
+In our certificate, all entries with a $>200$-bit numerator or denominator ($3{,}769$ distinct $>200$-bit denominators) share a single $36{,}754$-digit global least common multiple $L_M$---only two digits wider than the largest individual denominator. Clearing $L_M$ once into exact FLINT integer arithmetic (Remark~\ref{rem:zz_equiv}) avoids large-integer GCD reductions inside the cleared accumulation. On prepared authenticated zonal tables, uninterrupted symbolic verification of \code{proof_a6_cos13_33.tgz} with the exact shipped verifier (\texttt{bf634cea...}) completes in $4{,}024.4\,\text{s}$ internal time (\texttt{1:07:47} / $4{,}067\,\text{s}$ process wall clock, $248.87\,\text{GiB}$ kernel \texttt{VmHWM}, $0$ swaps; Figure~\ref{fig:hero}(b)), separately from the archived two-part cold regeneration of all $490/490$ zonal tables ($14\text{h}\,40\text{m}\,07\text{s}$ combined active runtime).
+
+\begin{table}[t]
+  \centering
+  \caption{Progression of lower and upper bounds for $A(6, \arccos(1/3))$ and the equivalent seven-dimensional maximum local kissing degree $\Delta_7$. The two-point LP entry reports the numerical optimum of the $4{,}000$-node, degree-$20$ discretized grid LP ($\approx 37.6595$, whose unbuffered fit can be positive up to $\approx 4.8 \times 10^{-7}$ between nodes) separately from our independently certified exact rational degree-$7$ polynomial bound ($18{,}829{,}941/500{,}000 = 37.659882$), verified over $[-1, 1/3]$ via $13$ degree-$20$ Bernstein subintervals.}
+  \label{tab:bounds}
+  \footnotesize\setlength{\tabcolsep}{4.0pt}
+  \resizebox{\textwidth}{!}{\input{tables/tab_bounds_summary.tex}}
+\end{table}
+
+\section{Symmetry-Reduced Four-Point Lasserre Level \texorpdfstring{$t = 2$}{t = 2} Hierarchy}
+\label{sec:formulation}
+
+We use the exact dual formulation of the second level ($t = 2$) of the Lasserre hierarchy for independent sets on compact distance graphs introduced by de Laat and Vallentin \cite{deLaatVallentin2015} and implemented for spherical codes in \texttt{LasserreSphericalCodes} by de Laat, Leijenhorst, and de Muinck Keizer \cite{deLaatLeijenhorstdeMuinckKeizer2024,deLaatLeijenhorstdeMuinckKeizer2024Data} (see also \cite{Lasserre2001,DostertdeLaatMoustrou2021,CohndeLaatLeijenhorst2024}). Fix $n = 6$ and $s = \cos\theta = 1/3$. For each $k \in \{0, 1, 2, 3, 4\}$, let $\mathcal{I}_k$ denote the set of $k$-element subsets $S \subset S^5$ satisfying $x \cdot y \le 1/3$ for all distinct $x, y \in S$, and let $\mathcal{I}_{\le 2} = \mathcal{I}_0 \cup \mathcal{I}_1 \cup \mathcal{I}_2$ be the family of admissible subsets of size at most $2$.
+
+\subsection{Positive-Type Matrix Kernel, Tuple Indexing, and Singleton Scaling}
+
+Under $O(6)$ symmetry reduction with harmonic degree $d_1 = 14$ and tensor degree $d_2 = 20$, the active irreducible representations are indexed by the $60$ two-row partitions $\lambda = (a, b)$ satisfying $a \ge b \ge 0$, $a + b \le d_1 = 14$, and either $a \neq b$ or $a$ even. For each such $\lambda = (a, b)$, the rows and columns of the corresponding symmetric positive semidefinite certificate block $M_\lambda \succeq 0$ are indexed by the finite set $\mathcal{T}_\lambda$ of triples $u = (i, j, h)$, ordered lexicographically by subset size $i \in \{0, 1, 2\}$, inner-product power $j$, and weight index $h$:
+\begin{itemize}
+  \item $i = 0$ occurs only for the trivial partition $\lambda = (0, 0)$, with $j = h = 0$;
+  \item $i = 1$ occurs only when $b = 0$, with $j = h = 0$;
+  \item $i = 2$ occurs for all integers $0 \le j \le \lfloor (d_2 - a - b)/2 \rfloor$ and $0 \le h \le a - b$ with $b + h$ even.
+\end{itemize}
+In particular, $\lambda = (0, 0)$ has $|\mathcal{T}_{[0,0]}| = 13$ (one size-$0$ index $(0,0,0)$, one size-$1$ index $(1,0,0)$, and $11$ size-$2$ indices $(2,j,0)$ for $0 \le j \le 10$), and the $60$ blocks $M_\lambda$ have dimension sum $1{,}070$.
+
+For each $\lambda$ and each $u = (i, j, h) \in \mathcal{T}_\lambda$, let $\psi_{\lambda, u}$ be the $O(6)$-equivariant feature map from $\mathcal{I}_{\le 2}$ into the harmonic representation space $V_\lambda$, supported on subsets of size $i$ as constructed in \cite[\S 2.3]{deLaatLeijenhorstdeMuinckKeizer2024}. Define the unsummed matrix-valued kernel $Z_\lambda(J, J')$ on $\mathcal{I}_{\le 2} \times \mathcal{I}_{\le 2}$ and the scalar operator kernel $K(J, J')$ by
+\begin{equation}
+\label{eq:unsummed_kernel}
+  Z_\lambda(J, J')_{uv} = \bigl\langle \psi_{\lambda, u}(J),\, \psi_{\lambda, v}(J') \bigr\rangle,
+  \qquad
+  K(J, J') = \sum_{\lambda} \bigl\langle M_\lambda,\, Z_\lambda(J, J') \bigr\rangle_F,
+\end{equation}
+where $\langle A, B \rangle_F = \operatorname{tr}(A^{\mathsf{T}} B)$ is the Frobenius inner product. By construction, each $Z_\lambda$ is a matrix-valued kernel of positive type on finite families of admissible subsets of size at most $2$: for every finite family $\{J_1, \dots, J_r\} \subset \mathcal{I}_{\le 2}$, the block Gram matrix $(Z_\lambda(J_\alpha, J_\beta))_{\alpha,\beta=1}^r$ is positive semidefinite. At the empty set $J = J' = \varnothing$, only the size-$0$ component $(0, 0, 0)$ of the trivial representation $\lambda = (0, 0)$ is nonzero, with $\langle \psi_{[0,0], (0,0,0)}(\varnothing), \psi_{[0,0], (0,0,0)}(\varnothing) \rangle = 1$. Hence
+\begin{equation}
+\label{eq:empty_norm}
+  Z_{[0,0]}(\varnothing, \varnothing) = e_1 e_1^{\mathsf{T}},
+  \qquad
+  Z_\lambda(\varnothing, \varnothing) = 0 \quad (\lambda \neq (0, 0)),
+  \qquad
+  K(\varnothing, \varnothing) = (M_{[0,0]})_{1,1}.
+\end{equation}
+
+\begin{remark}[Singleton evaluation convention]
+\label{rem:singleton_scaling}
+Positive type of $Z_\lambda(J, J')_{uv} = \langle \psi_{\lambda, u}(J), \psi_{\lambda, v}(J') \rangle$ holds for any feature assignment $J \mapsto \psi_{\lambda, u}(J)$. Both \code{LasserreSphericalCodes} (\code{zonal_matrices_in_inner_products.jl}) and \code{verifier/verify_streaming_zz.jl} evaluate a singleton $\{x\}$ through the two-point zonal evaluator at the repeated pair $(x, x)$, setting $\psi(\{x\}) := \psi_{\mathrm{pair}}(x, x)$ (as also formulated in \cite[\S 9]{Tomar2026Hexagon}). Because the sum coordinate of $(x, x)$ is $2x$ rather than $x$, this differs from the convention in \cite[\S 2.3 and Lemma~2.2]{deLaatLeijenhorstdeMuinckKeizer2024} by a $2^a$ diagonal congruence on the singleton row and column, which preserves positive type while binding certificate matrices to this exact evaluator basis.
+\end{remark}
+
+\subsection{Gram Domain, Prefactor Family, and Soundness}
+
+For each $k \in \{1, 2, 3, 4\}$, we distinguish a $k$-point spherical code $S = \{u_1, \dots, u_k\} \in \mathcal{I}_k$ from its $k \times k$ Gram matrix $G_k(x)$ with unit diagonal and off-diagonal entries $x_{ij} = u_i \cdot u_j$ ($1 \le i < j \le k$), viewed as variables in $\QQ[x_1, \dots, x_{\binom{k}{2}}]$. Every Gram image $G_k(x)$ of a code $S \in \mathcal{I}_k$ is positive semidefinite of rank at most $k \le 4 < 6$ with $x_{ij} \in [-1, 1/3]$. Since the pair interval weights $w_{ij}(x) = (x_{ij} + 1)(\tfrac{1}{3} - x_{ij}) \ge 0$ already enforce $1 - x_{ij}^2 \ge 0$ (nonnegative $2 \times 2$ principal minors), the Gram domain $\mathcal{G}_k = \{x \in \RR^{\binom{k}{2}} : G_k(x) \succeq 0,\, x_{ij} \in [-1, 1/3]\}$ is cut out by
+\begin{equation}
+\label{eq:domain}
+  \det G_k(x) \ge 0,
+  \qquad
+  w_{ij}(x) = (x_{ij} + 1)\bigl(\tfrac{1}{3} - x_{ij}\bigr) \ge 0 \quad (1 \le i < j \le k),
+\end{equation}
+together with the four $3 \times 3$ principal minors $m_T(x) = \det G_4(x)_{T,T} \ge 0$ ($T \in \binom{[4]}{3}$) when $k = 4$.
+
+From these nonnegative polynomials we define the $S_k$-invariant prefactor family $\mathcal{W}_k$ used in Putinar-type sum-of-squares (SOS) representations of weighted degree at most $d_3 = 20$:
+\begin{itemize}
+  \item $\mathcal{W}_1 = \{1\}$;
+  \item $\mathcal{W}_2 = \{1,\, w_{12}(x)\}$;
+  \item $\mathcal{W}_3$ consists of $1$, $\det G_3(x)$, and the elementary symmetric polynomials $e_1, e_2, e_3$ in the three pair weights $\{w_{ij}(x)\}_{1 \le i < j \le 3}$;
+  \item $\mathcal{W}_4$ consists of $1$, $\det G_4(x)$, the elementary symmetric polynomials $e_1, \dots, e_6$ in the six pair weights $\{w_{ij}(x)\}_{1 \le i < j \le 4}$, and the elementary symmetric polynomials $e_1, \dots, e_4$ in the four $3 \times 3$ principal minors $\{m_T(x)\}_{T \in \binom{[4]}{3}}$.
+\end{itemize}
+Every element of $\mathcal{W}_k$ is nonnegative on $\mathcal{G}_k$. For each $k \in \{1, 2, 3, 4\}$ and each irrep $\lambda$, define the summed zonal polynomial matrix
+\begin{equation}
+\label{eq:summed_zonal}
+  Z^{(k)}_\lambda(x) = \sum_{\substack{J_1, J_2 \subseteq [k] \\ |J_1|, |J_2| \le 2,\; J_1 \cup J_2 = [k]}} Z_\lambda(J_1, J_2)(x),
+\end{equation}
+where $Z_\lambda(J_1, J_2)(x)$ is evaluated at the Gram coordinates of the subsets $J_1, J_2 \subseteq [k]$. Dual feasibility requires, for every $k \in \{1, 2, 3, 4\}$, the exact polynomial identity
+\begin{equation}
+\label{eq:poly_constraint}
+  \delta_{k,1} + \sum_{\lambda} \bigl\langle M_\lambda,\, Z^{(k)}_\lambda(x) \bigr\rangle_F
+  + \sum_{i \in \mathcal{B}_k} \sum_{j} p_{i,j}(x)\, v_{i,j}(x)^{\mathsf{T}} M_i v_{i,j}(x) \equiv 0
+  \quad \text{in } \QQ[x_1,\dots,x_{\binom{k}{2}}],
+\end{equation}
+where $\delta_{k,1}$ is the Kronecker delta, $\mathcal{B}_k$ indexes the canonical symmetry-reduced SOS blocks ($1, 2, 15, 60$ blocks for $k = 1, 2, 3, 4$, giving $60 + 78 = 138$ blocks in total), each $M_i \succeq 0$, each $v_{i,j}(x)$ is a vector of rational polynomials with weighted degree $\deg p_{i,j} + 2 \max_r \deg (v_{i,j})_r \le d_3 = 20$, and each prefactor $p_{i,j}(x)$ is a nonnegative rational scalar multiple of an element of $\mathcal{W}_k$. Across all $78$ SOS blocks of our certificate, the verifier checks all $143$ prefactors ($1, 2, 20, 120$ for $k = 1, 2, 3, 4$) as nonnegative rational multiples of members of the respective $\mathcal{W}_k$ ($25$ literal members and $118$ positively scaled multiples).
+
+\begin{proposition}[Soundness {\cite{deLaatVallentin2015,deLaatLeijenhorstdeMuinckKeizer2024}}]
+\label{prop:soundness}
+Suppose: (i) each $Z_\lambda$ in \eqref{eq:unsummed_kernel} is a matrix-valued kernel of positive type on $\mathcal{I}_{\le 2}$ satisfying \eqref{eq:empty_norm}, (ii) all rational matrices $\{M_\lambda\}$ and $\{M_i\}$ are symmetric positive semidefinite, (iii) every prefactor $p_{i,j}$ is a nonnegative rational scalar multiple of an element of $\mathcal{W}_k$, and (iv) the polynomial identity \eqref{eq:poly_constraint} holds identically in $\QQ[x_1,\dots,x_{\binom{k}{2}}]$ for all $k \in \{1, 2, 3, 4\}$. Then every finite spherical code $C \subset S^5$ with $x \cdot y \le 1/3$ for all distinct $x, y \in C$ satisfies $|C| \le (M_{[0,0]})_{1,1}$.
+\end{proposition}
+
+\begin{proof}
+Since each $M_\lambda \succeq 0$ admits a real Gram factorization $M_\lambda = B_\lambda^{\mathsf{T}} B_\lambda$, the scalar kernel $K(J_1, J_2) = \sum_\lambda \operatorname{tr}\bigl(B_\lambda Z_\lambda(J_1, J_2) B_\lambda^{\mathsf{T}}\bigr)$ is a sum of positive-type kernels on $\mathcal{I}_{\le 2}$. Consequently, summing $K(J_1, J_2)$ over all ordered pairs of subsets $J_1, J_2 \subseteq C$ of cardinality at most $2$ yields a nonnegative quantity:
+\[
+  0 \;\le\; \sum_{\substack{J_1, J_2 \subseteq C \\ |J_1|, |J_2| \le 2}} K(J_1, J_2).
+\]
+Group the summands by their union $S = J_1 \cup J_2 \subseteq C$, which has cardinality $k = |S| \in \{0, 1, 2, 3, 4\}$. For $S = \varnothing$ ($k = 0$), the unique pair is $(\varnothing, \varnothing)$, which contributes $K(\varnothing, \varnothing) = (M_{[0,0]})_{1,1}$ by \eqref{eq:empty_norm}. For each nonempty $S \subseteq C$ of cardinality $k \in \{1, 2, 3, 4\}$, the ordered pairs $(J_1, J_2)$ with $|J_1|, |J_2| \le 2$ and $J_1 \cup J_2 = S$ correspond bijectively to those in \eqref{eq:summed_zonal}---with ordered multiplicities $3$ for $k = 1$, $9$ for $k = 2$, $12$ for $k = 3$, and $6$ for $k = 4$: for $k \in \{1, 2\}$, each element of $S$ independently belongs to $J_1$ only, $J_2$ only, or both ($3^k$ choices); for $k = 3$, there are $6$ ordered pairs of a singleton and its complementary pair together with $6$ ordered pairs of overlapping $2$-element subsets; and for $k = 4$, the $\binom{4}{2} = 6$ choices of $J_1$ partition $S$ into complementary ordered pairs. Evaluating \eqref{eq:unsummed_kernel} and \eqref{eq:summed_zonal} at the Gram tuple $x_S \in \mathcal{G}_k$ of $S$ gives
+\[
+  \sum_{\substack{J_1, J_2 \subseteq S \\ |J_1|, |J_2| \le 2,\; J_1 \cup J_2 = S}} K(J_1, J_2)
+  \;=\; \sum_{\lambda} \bigl\langle M_\lambda,\, Z^{(k)}_\lambda(x_S) \bigr\rangle_F
+  \;\le\; -\delta_{k,1},
+\]
+where the inequality follows from \eqref{eq:poly_constraint} because $p_{i,j}(x_S) \ge 0$ and $M_i \succeq 0$ imply nonnegativity of the SOS sum at $x_S \in \mathcal{G}_k$. Summing over all $S \subseteq C$ with $|S| \le 4$ yields
+\[
+  0 \;\le\; \sum_{\substack{J_1, J_2 \subseteq C \\ |J_1|, |J_2| \le 2}} K(J_1, J_2)
+  \;\le\; (M_{[0,0]})_{1,1} - \sum_{\substack{S \subseteq C \\ |S| = 1}} 1
+  \;=\; (M_{[0,0]})_{1,1} - |C|,
+\]
+and therefore $|C| \le (M_{[0,0]})_{1,1}$.
+\end{proof}
+
+Applying Proposition~\ref{prop:soundness} to our verified rational certificate (Section~\ref{sec:audit}), which achieves $(M_{[0,0]})_{1,1} = 3399/100 < 34$, proves that every finite spherical code $C \subset S^5$ with pairwise inner products at most $1/3$ has $|C| \le 33$. Since any larger code (finite or infinite) would contain a $34$-point subset, this establishes $A(6, \arccos(1/3)) \le 33$ and completes the proof of Theorem~\ref{thm:a6}.
+
+\section{Numerical Candidate Computation}
+\label{sec:solver}
+
+Advancing $A(6, \arccos(1/3))$ from $(14, 16, 16)$ to $(14, 20, 20)$ enlarges the clustered low-rank semidefinite program \cite{LeijenhorstdeLaat2024} to $m = 11{,}171$ edge-monomial orbit constraints ($11{,}172$ affine rows including the objective equation), $138$ blocks, total block dimension $N_{\dim} = 13{,}705$, and largest four-point SOS block \texttt{(:sos4, 1, 3)} of size $1{,}040 \times 1{,}040$. Because degree-$20$ polynomial bases are severely ill-conditioned in IEEE double precision, we computed numerical dual candidates using a GPU primal-dual Mehrotra predictor-corrector interior-point solver operating in triple-double arithmetic (nominal $159$-bit significand capacity), strictly outside the proof trust boundary. Throughout, we report the relative duality gap as $|p - d| / (|p| + |d|)$.
+
+We executed three numerical solves, all terminating cleanly with convergence indicator \texttt{status\_code}~$= 0$:
+\begin{enumerate}
+  \item \emph{Calibration on $\tau_5$ at $(14, 16, 16)$ ($m = 3{,}901$, $136$ blocks):} On $1\times$ NVIDIA H100 SXM, the solver converged in $1{,}030.95\,\text{s}$ ($17.18\,\text{min}$) to primal objective $44.35472676$ and dual objective $44.35472592$ (relative gap $9.491 \times 10^{-9}$, $P_{\mathrm{err}} = 6.501 \times 10^{-30}$), matching Tomar's displayed $44.3547$ \cite{Tomar2026v3} to $2.676 \times 10^{-5}$.
+  \item \emph{Intermediate diagnostic for $A(6, \arccos(1/3))$ at $(14, 18, 18)$ ($m = 6{,}744$):} Advancing from $(14, 16, 16)$ ($34.2444$) lowered the primal objective to $34.0451807$ (dual $34.0451805$, relative gap $2.697 \times 10^{-9}$) in $3{,}022.79\,\text{s}$ ($50.38\,\text{min}$) on $1\times$ H100 SXM---still above $34$, so this point was left uncertified.
+  \item \emph{Target solve for $A(6, \arccos(1/3))$ at $(14, 20, 20)$ ($m = 11{,}171$, $s_{\max} = 1{,}040$):} On $1\times$ NVIDIA A100-SXM4-80GB, the solver crossed below $34$ and converged in $18{,}727.76\,\text{s}$ ($5.202\,\text{h}$) to primal objective $33.9045267$ and dual objective $33.9045265$ (raw $33.904526691295$ and $33.904526498913$; relative gap $2.837 \times 10^{-9}$, $P_{\mathrm{err}} = 6.54 \times 10^{-30}$, $d_{\mathrm{err}} = 3.849 \times 10^{-27}$), giving a numerical margin of $0.095473$ below $34$.
+\end{enumerate}
+Following Tomar's convex blending strategy \cite{Tomar2026v3}, a strictly interior candidate targeting the exact objective $(M_{[0,0]})_{1,1} = 3399/100$ cleared pre-rounding minimum-eigenvalue screening across all $138/138$ blocks ($\lambda_{\min} > 10^{-40}$). Hardware telemetry and descriptive GPU-versus-CPU timing comparisons against $64$-thread AMD EPYC baselines are recorded in Appendix~\ref{app:protocol} (Table~\ref{tab:solver} and Figure~\ref{fig:solver_bench}).
+
+\section{Exact Projection and Global-LCM Verification}
+\label{sec:rounding_verify}
+
+\subsection{Exact Rational Projection via Minimum-Norm Dixon Lifting}
+
+Following the exact rounding framework of Dostert, de Laat, and Moustrou \cite{DostertdeLaatMoustrou2021}, Leijenhorst and de Laat \cite{LeijenhorstdeLaat2024}, and Tomar's incremental modular spanning-column selection and minimum-norm correction workflow \cite{Tomar2026v3}, entries are initially rounded to a $10^{-24}$ decimal grid and exact rational polynomial slacks are evaluated over $\QQ$ in FLINT/Nemo \cite{FiekerHartHofmannJohansson2017} using prefactor-hoisted matrix contraction $P^{\mathsf{T}} V Q$. Incremental modular row reduction identifies a full-rank spanning column subset (logged modular rank $11{,}172$) yielding an $11{,}172 \times 11{,}731$ exact rational linear system. Solving for the Euclidean minimum-norm correction $x = A^{\mathsf{T}}(A A^{\mathsf{T}})^{-1} b$ on the selected coordinates via exact $p$-adic Dixon lifting \cite{Dixon1982} (\texttt{pseudo=true} in \texttt{ClusteredLowRankSolver}) completed in $22{,}920.58\,\text{s}$ ($6.367\,\text{h}$; total rounding $41{,}494.5\,\text{s} = 11.526\,\text{h}$, $70.91\,\text{GB}$ logged final RSS), preserving strict positive definiteness across all $138$ blocks with exact identity basis transforms.
+
+\subsection{Global-LCM Integer Accumulation}
+
+Streaming inspection (\code{scripts/audit_certificate_invariants.py}) of the resulting archive \code{proof_a6_cos13_33.tgz} ($1.608\,\text{GiB}$ uncompressed across $355$ canonical files; $717.23\,\text{MiB}$ compressed) reveals a sharp two-scale bit-length distribution across all $5{,}320{,}005$ matrix entries: $99.634\%$ ($5{,}300{,}542$ entries) have numerator and denominator of at most $200$ bits---$5{,}300{,}267$ on the $10^{-24}$ decimal grid plus $275$ small-bit off-grid rational entries (an example appears in Appendix~\ref{app:protocol})---while $19{,}463$ entries exceed $200$ bits ($12{,}802$ in four-point SOS blocks), reaching $73{,}502$ characters with denominators up to $36{,}752$ decimal digits.
+
+Because all $>200$-bit denominators share the common denominator structure of the Dixon solve, across all $138$ blocks of \code{proof_a6_cos13_33.tgz} all entries with a $>200$-bit numerator or denominator ($3{,}769$ distinct $>200$-bit denominators) share an exact global least common multiple
+\[
+  L_M = \operatorname{lcm}\bigl\{\operatorname{den}(M_{ab}) : M \in \{M_\lambda, M_i\},\; M_{ab} \text{ has } >200\text{-bit num.\ or den.}\bigr\}
+\]
+of $36{,}754$ decimal digits---only two digits longer than the single largest denominator ($36{,}752$ digits)---computed in $3.12\,\text{s}$.
+
+\begin{remark}[Global-LCM integer accumulation]
+\label{rem:zz_equiv}
+Fix $k \in \{1, 2, 3, 4\}$ and partition each certificate matrix entrywise as $M = M_{\mathrm{small}} + M_{\mathrm{big}}$ with disjoint supports, where $L_M \in \ZZ_{>0}$ is a common multiple of all denominators in $M_{\mathrm{big}}$. Let $P_{\mathrm{small}}(x) \in \QQ[x_1,\dots,x_{\binom{k}{2}}]$ be the exact contribution of all $M_{\mathrm{small}}$ blocks plus $\delta_{k,1}$. For each SOS block $i \in \mathcal{B}_k$ with $M_{i,\mathrm{big}} \neq 0$ and each summand $(p_{i,j}, v_{i,j})$, let $D_{p_{i,j}} \in \ZZ_{>0}$ clear the denominators of $p_{i,j}(x)$, and let $D_{v_{i,j}} \in \ZZ_{>0}$ clear the denominators of all active coordinates $(v_{i,j})_a(x)$ whose index $a$ occurs in either the row or column support of $M_{i,\mathrm{big}}$. Similarly, for each irrep $\lambda$ with $M_{\lambda,\mathrm{big}} \neq 0$, let $D_{Z^{(k)}_\lambda} \in \ZZ_{>0}$ clear the denominators of all active entries $(Z^{(k)}_\lambda)_{ab}(x)$ multiplying nonzero entries $(M_{\lambda,\mathrm{big}})_{ab}$. Let $D \in \ZZ_{>0}$ be any common multiple covering all $D_{p_{i,j}} D_{v_{i,j}}^2$ and $D_{Z^{(k)}_\lambda}$ (in the implementation, denominators are merged per subset pair so $D$ may exceed the minimal LCM after cancellation in the summed zonal matrix). Multiplying every large-entry term by $L_{\mathrm{tot}} = L_M D$ yields an exact integer polynomial $Q_{\mathrm{big}}(x) \in \ZZ[x_1,\dots,x_{\binom{k}{2}}]$ accumulated via in-place FLINT \texttt{fmpz\_addmul} without large-integer GCDs, using $64$-bit packed exponent keys: in the stored SOS basis files every individual exponent is at most $10$, whereas weighted SOS products and zonal terms reach degree and individual exponents at most $20 < 128$; the packer (\texttt{pack\_ev}) checks each exponent $< 128$ at runtime before placing it in an $8$-bit lane, so adding two packed keys cannot carry across lanes. Writing each monomial coefficient of $P_{\mathrm{small}}$ as $r_\alpha / q_\alpha$ ($r_\alpha \in \ZZ$, $q_\alpha \in \ZZ_{>0}$), the identity \eqref{eq:poly_constraint} holds in $\QQ[x_1,\dots,x_{\binom{k}{2}}]$ if and only if
+\begin{equation}
+\label{eq:zz_check}
+  r_\alpha \cdot L_{\mathrm{tot}} + Q_{\mathrm{big},\alpha} \cdot q_\alpha = 0 \qquad \text{in } \ZZ
+\end{equation}
+for every monomial $\alpha$ occurring in $P_{\mathrm{small}}$ or $Q_{\mathrm{big}}$.
+\end{remark}
+
+In \code{verifier/verify_streaming_zz.jl}, four-point SOS evaluation runs in five batches of $12$ blocks with explicit garbage collection between batches. On prepared authenticated zonal tables, exact zero verification of Constraints~1--4 with the exact shipped verifier (\texttt{bf634cea...}) completes in $1.1\,\text{s}$, $16.6\,\text{s}$, $251.5\,\text{s}$, and $3{,}244.2\,\text{s}$, for $4{,}024.4\,\text{s}$ total internal time (\texttt{1:07:47} / $4{,}067\,\text{s}$ wall clock, $248.87\,\text{GiB}$ kernel \texttt{VmHWM}, $0$ swaps; Figure~\ref{fig:hero}(b)). Earlier archived verification runs (the earlier cold-session revision and an archival split-$\QQ$ run on a different host) are documented in Appendix~\ref{app:protocol} without computing cross-host ratios.
+
+\section{Independent Verification and Trust Boundary}
+\label{sec:audit}
+
+To verify Theorem~\ref{thm:a6} from scratch with pinned dependencies, we performed both (i) a cold regeneration of all $490/490$ zonal polynomial tables starting from an empty cache using the unmodified 4TU.ResearchData archive \texttt{LasserreSphericalCodes.zip} \cite{deLaatLeijenhorstdeMuinckKeizer2024Data} (SHA-256 \texttt{2f806fac9f5f8644...}), and (ii) a clean, uninterrupted symbolic verification replay executing the exact shipped verifier \code{verifier/verify_streaming_zz.jl} (SHA-256 \texttt{bf634cea...}, where all five recorded verifier, environment, and zonal-manifest hashes match the shipped files \code{verifier/Project.toml}, \code{verifier/Manifest.toml}, \code{verifier/verify_streaming.jl}, \code{verifier/verify_streaming_zz.jl}, and \code{data/zonal_n6_expected_sha256.txt} [SHA-256 \texttt{0ed18a4a...}] byte for byte, while the release certificate tarball \texttt{ca11dbc4...} and upstream 4TU source are authenticated separately via \code{CERTIFICATE_CHECKSUMS.sha256} and \code{verifier/UPSTREAM_REVISIONS.md}) on a clean Linux host ($256$ logical CPUs, AMD EPYC 7662, $2.0\,\text{TiB}$ RAM, Julia $1.10.7$). Table~\ref{tab:audit} summarizes all verified metrics, separating cold zonal-table generation from symbolic certificate verification.
+
+\begin{table}[t]
+  \centering
+  \caption{End-to-end exact rational certification summary for Theorem~\ref{thm:a6}, reporting cold zonal-table generation and global-LCM $\ZZ$ symbolic verification separately. Runtime, memory, pivot, and archive metrics are parsed from archived logs, \texttt{/usr/bin/time -v}, and SHA-256-locked archive audits, alongside static problem parameters and replay-receipt scope.}
+  \label{tab:audit}
+  \scriptsize\setlength{\tabcolsep}{4.0pt}
+  \resizebox{\textwidth}{!}{\input{tables/tab_cert_audit.tex}}
+\end{table}
+
+\subsection{Cold Zonal-Table Generation and Symbolic Verification}
+
+Starting from an empty \texttt{cache/} directory, all $490/490$ zonal polynomial tables for $n = 6$, $t = 2$, $d_1 = 14$ ($188$ diagonal and $302$ off-diagonal tasks across $60$ irreps) were regenerated from scratch via unmodified \texttt{LasserreSphericalCodes.compute\_PS} in $52{,}806.78\,\text{s}$ combined active runtime ($14\text{h}\,40\text{m}\,07\text{s}$, formatted \texttt{14:40:07}, across two split-script parts prior to consolidation into \code{verifier/generate_cold_zonals.py}; operational interruptions are disclosed in Appendix~\ref{app:protocol}). Space-safe SHA-256 verification confirmed $490/490$ matches ($0$ discrepancies) against \code{data/zonal_n6_expected_sha256.txt}, matching Tomar's \texttt{v3} tables \cite{Tomar2026v3} (produced by the same upstream \texttt{LasserreSphericalCodes} generator) byte-for-byte.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig2_pivots.pdf}
+  \caption{Certified natural $LDL^{\mathsf{T}}$ pivot lower bounds across all $138/138$ positive-definite blocks of \code{proof_a6_cos13_33.tgz} recorded during full verification (\code{a6_pivots_lo.json}). All certified lower bounds are $\ge 10^{-16}$ (smallest: $\lambda = [14, 0]$ at $10^{-16}$ and $\lambda = [12, 0]$ at $5.42 \times 10^{-15}$), so all actual pivots are strictly $> 10^{-16}$.}
+  \label{fig:pivots}
+\end{figure}
+
+With all $490/490$ zonal tables authenticated before and after evaluation against \texttt{0ed18a4a...}, the exact shipped \code{verifier/verify_streaming_zz.jl} (\texttt{bf634cea...}) executed our archived uninterrupted symbolic verification replay on \code{proof_a6_cos13_33.tgz}. Input-integrity checks confirmed exact $2$-line \texttt{metadata.txt}, the canonical $355$-file archive inventory (loaded in $255.5\,\text{s}$), weighted SOS degree $\le 20$, all $143$ prefactors as nonnegative rational multiples of members of the respective $\mathcal{W}_k$ ($25$ literal members and $118$ positively scaled multiples), raw and effective objective equality to $3399/100$, exact identity basis transforms ($138/138$ in $10.5\,\text{s}$), and empty-set normalization $Z_{[0,0]}(\varnothing, \varnothing) = e_1 e_1^{\mathsf{T}}$. Because FLINT's \texttt{arb\_mat\_cho} reads only the lower triangle, entrywise matrix symmetry was checked exactly over $\QQ$ first ($0/138$ asymmetric blocks) before calling unmodified \texttt{LasserreSphericalCodes.checkpd\_cholesky} \cite{Johansson2017Arb}; all $138/138$ blocks passed strict positive definiteness in $217.8\,\text{s}$ ($4.36\,\text{GiB}$ RSS), with every certified natural $LDL^{\mathsf{T}}$ pivot lower bound $\ge 10^{-16}$ (\code{a6_pivots_lo.json}, SHA-256 \texttt{60fd9e34...}, byte-identical to the earlier cold-session run; Figure~\ref{fig:pivots}). Computing the $36{,}754$-digit global LCM $L_M$ took $3.12\,\text{s}$, and Constraints~1--4 evaluated identically to zero over $\QQ$ via \eqref{eq:zz_check} in $1.1\,\text{s}$, $16.6\,\text{s}$, $251.5\,\text{s}$, and $3{,}244.2\,\text{s}$ ($D_{\mathrm{global}}$ of $20$ digits), certifying $|C| \le 3399/100 < 34$ in $4{,}024.4\,\text{s}$ internal time. The independent \texttt{/usr/bin/time -v} receipt records \texttt{1:07:47} ($4{,}067\,\text{s}$) process wall clock, $248.87\,\text{GiB}$ ($260{,}956{,}036\,\text{KiB}$) kernel peak \texttt{VmHWM}, $0$ swaps, and exit status $0$. The earlier cold-session verification run and operational interruptions are preserved separately in Appendix~\ref{app:protocol}.
+
+\subsection{Verification Integrity and Negative Controls}
+
+To rule out vacuous acceptance, unauthenticated cache use, or malformed inputs, both verifiers pass built-in self-tests (including bit-exact $2{,}001$-digit quadratic forms) and we ran eight perturbed-input negative controls on the exact shipped \code{verifier/verify_streaming_zz.jl} (\texttt{bf634cea...}) spanning seven distinct perturbation types: seven fast controls executed during the primary replay session---definiteness loss, Constraint~1 small-entry residual perturbation, theorem-parameter mismatch, an altered zonal table (in both manifest and ambient modes), extraneous block addition, and duplicate command-line flag specification---plus a dedicated eighth control perturbing a single $>200$-bit entry ($[23,23]$ of \texttt{dense\_sos4\_7\_5.txt}, $122{,}031$-bit numerator, by $+10^{-30}$) to exercise the global-LCM $\ZZ$ accumulation path inside Constraint~4 (passing all $138$ positive-definiteness checks and exact-zero Constraints~1--3 before rejecting Constraint~4 in \texttt{1:16:27} = $4{,}587\,\text{s}$ wall clock and $245.39\,\text{GiB}$ \texttt{VmHWM}, $0$ swaps, with all $10$ contemporaneous inputs hashed prior to execution, including \code{proof_a6_cos13_33.tgz}, all $355$ extracted certificate files, and the upstream 4TU source). All $8/8$ runs across $7/7$ perturbation types rejected with exit status~$1$, and unmodified \texttt{LasserreSphericalCodes.verify} independently rejected both the definiteness and Constraint~1 residual perturbations ($2/2$ rejected, $233.76\,\text{s}$ and $4{,}564.41\,\text{s}$). Itemized diagnostics appear in Appendix~\ref{app:protocol}.
+
+\subsection{Proof Trust Boundary and Open Question}
+
+Both the numerical interior-point solver and the rational Dixon projection script lie completely outside the mathematical trust boundary of Theorem~\ref{thm:a6} and Corollary~\ref{cor:contact}. Mathematical validity rests on:
+\begin{enumerate}
+  \item Proposition~\ref{prop:soundness} \cite{deLaatVallentin2015,deLaatLeijenhorstdeMuinckKeizer2024}, together with the positive-type property of the $490$ zonal polynomial tables (whose authenticity against the pinned manifest is checked by SHA-256, while their positive type rests on the cited representation-theoretic Gram construction and the correctness of the upstream \texttt{compute\_PS} generator, tuple indexing, singleton scaling of Remark~\ref{rem:singleton_scaling}, and evaluator);
+  \item exact entrywise symmetry over $\QQ$ ($0/138$ asymmetric blocks), exact verification of all $143$ prefactors as nonnegative rational multiples of members of the respective $\mathcal{W}_k$ ($25$ literal, $118$ positively scaled), exact identity transforms ($138/138$), and rigorous Arb midpoint-radius ball Cholesky certification of strict positive definiteness via \texttt{LasserreSphericalCodes.checkpd\_cholesky} \cite{Johansson2017Arb}; and
+  \item exact arbitrary-precision arithmetic in FLINT/Nemo \cite{FiekerHartHofmannJohansson2017} verifying \eqref{eq:poly_constraint} via Remark~\ref{rem:zz_equiv} (\code{verifier/verify_streaming_zz.jl}) on top of unmodified 4TU \texttt{LasserreSphericalCodes} \cite{deLaatLeijenhorstdeMuinckKeizer2024Data} and pinned Julia dependencies (\code{verifier/Manifest.toml}).
+\end{enumerate}
+The archive inventory, SHA-256 checksums, and weighted degree checks support reproducibility.
+
+The single remaining integer gap $32 \le A(6, \arccos(1/3)) = \Delta_7 \le 33$ leaves two natural next steps: (i) settling whether $A(6, \arccos(1/3)) = 32$ (as conjectured in \cite[Table~6.1]{CohndeLaatLeijenhorst2024}) via a higher-degree or cardinality-constrained four-point program, and (ii) compiling both the certificate check and six-dimensional zonal positivity into a single unconditional formal proof in Lean~4, extending Tomar's conditional Lean~4 verification framework \cite[\S 9]{Tomar2026v3}, \cite[\S 9]{Tomar2026Hexagon}.
+
+\appendix
+
+\section{Verification Protocol, Solver Benchmarks, and Negative Controls}
+\label{app:protocol}
+
+This appendix collects operational logs, historical run disclosures, descriptive solver benchmarks (outside the proof trust boundary), and itemized negative controls omitted from the main text. All corresponding logs and benchmark summaries are archived in the companion repository.
+
+\paragraph{Uninterrupted shipped-verifier replay (primary receipt).}
+Our primary symbolic verification receipt executes the exact shipped \code{verifier/verify_streaming_zz.jl} (SHA-256 \texttt{bf634cea09932d36...}, where all five recorded verifier, environment, and zonal-manifest hashes match the shipped files byte for byte, while the release certificate tarball and upstream 4TU source are authenticated separately) on a clean Linux host ($256$ logical CPUs, AMD EPYC 7662, $2.0\,\text{TiB}$ RAM, Julia $1.10.7$, $24$ threads). One uninterrupted shipped-verifier run is archived; our hygiene scan finds zero personal home, workspace, or credential paths (generic \texttt{/work/} container paths and the container hostname remain in the raw logs). The verifier was invoked with theorem-binding flags:
+\begin{quote}\footnotesize\noindent
+\mbox{\code{--zonal-sha256=./data/zonal_n6_expected_sha256.txt}} \mbox{\code{--expect-n=6}}\\
+\mbox{\code{--expect-costheta=1//3}} \mbox{\code{--expect-objective=3399//100}} \mbox{\code{--expect-degrees=14,20,20}}
+\end{quote}
+enforcing mandatory manifest authentication in release mode, compiled-in pinned digest verification (\texttt{0ed18a4a...}), complete streams with zero trailing data, canonical $355$-file inventory ($60$ irreps $+ 1/2/15/60$ SOS blocks $= 138$ dense/transform pairs $+ 78$ SOS polynomial files $+$ \texttt{metadata.txt}), refusal of symlinked zonal cache paths, and SHA-256 authentication of all $490/490$ zonal files before and after evaluation. Within the $5{,}300{,}542$ small-bit ($\le 200$-bit) entries, $275$ lie off the $10^{-24}$ decimal grid (for example, $4398671337724558402472839/144000000000000000000000000$ in \texttt{dense\_sos4\_4\_2.txt}). Within Constraint~4 ($3{,}244.2\,\text{s}$), five batches of $12$ four-point SOS blocks took $1{,}584.2\,\text{s}$, the three-pair zonal operator took $1{,}580.1\,\text{s}$, and the remaining $79.9\,\text{s}$ covered setup, merge, and exact zero-checking, outputting \code{FINAL_STREAMING_VERIFY_OK=true} ($4{,}024.4\,\text{s}$ internal time; \texttt{/usr/bin/time -v}: \texttt{1:07:47} = $4{,}067\,\text{s}$ wall, $9{,}496.10\,\text{s}$ user, $572.50\,\text{s}$ system, $248.87\,\text{GiB}$ \texttt{VmHWM}, $0$ swaps, exit~$0$) and writing a $138$-block \code{a6_pivots_lo.json} (\texttt{60fd9e34...}) byte-identical to the earlier cold-session run.
+
+\paragraph{Archived two-part cold zonal-table generation and earlier cold-session runs.}
+Separately from the uninterrupted shipped-verifier replay above, all $490/490$ zonal polynomial files for $n = 6$, $t = 2$, $d_1 = 14$ were regenerated from an empty \texttt{cache/} directory via unmodified \texttt{LasserreSphericalCodes.compute\_PS} during an earlier cold-verification session using the split two-part scripts prior to consolidation into \code{verifier/generate_cold_zonals.py}. Two operational interruptions occurred in that earlier session and are preserved verbatim in the archived master log (\texttt{zonal\_master\_phase6a.log}):
+\begin{enumerate}
+  \item \emph{Disk-space interruption during zonal generation:} Part~1 ($96$ workers) generated $487/490$ files in $27{,}425.7\,\text{s}$ before the $120\,\text{GB}$ host overlay filled with $117\,\text{GB}$ of intermediate \texttt{pol-2-*} integrands and $3$ off-diagonal tasks failed. After a $\sim 24\,\text{min}$ manual pause to prune $117\,\text{GB}$ of completed \texttt{pol-2-*} intermediates, Part~2 completed the remaining $3/490$ off-diagonal tasks in $25{,}381.08\,\text{s}$ (combined active generation time $52{,}806.78\,\text{s} = 14\text{h}\,40\text{m}\,07\text{s} = \texttt{14:40:07}$, excluding the manual pause; $374{,}076.92\,\text{s}$ summed task time). Space-safe \texttt{sha256sum -c} verified $490/490$ OK against \code{data/zonal_n6_expected_sha256.txt} (\texttt{0ed18a4a...}). The shipped \code{verifier/generate_cold_zonals.py} consolidates both parts with a \texttt{glob.escape} fix for \mbox{\code{--prune-intermediates}} on bracketed \texttt{pol-2-[a, b]-*.txt} filenames (with an unmeasured $< 40\,\text{GiB}$ pruned-scratch estimate) and refuses pre-existing \texttt{pol-2-*.txt} integrands before starting a cold build.
+  \item \emph{Earlier cold-session verifier run (historical reference):} In that earlier session, an initial symbolic invocation terminated (\texttt{Terminated} at lines 211--213 of the master log) when it entered redundant \texttt{compute\_PS} recomputation; restarting on the authenticated $490/490$ zonal files with the earlier verifier revision (\texttt{1bd8f294...}) completed in $4{,}955.9\,\text{s}$ internal time ($5{,}004.0\,\text{s} = \texttt{1:23:24}$ wall clock, $230.96\,\text{GiB}$ \texttt{VmHWM}, $0$ swaps; combined active cold-session sum $57{,}810.78\,\text{s} = 16\text{h}\,03\text{m}\,31\text{s}$, excluding the aborted attempt and pauses). Subsequent refinements in the shipped verifier (\texttt{bf634cea...}, documented in \code{verifier/UPSTREAM_REVISIONS.md}) added mandatory \mbox{\code{--zonal-sha256}} in release mode, compiled-in pinned digest verification, empty-\texttt{cache/} checks under \mbox{\code{--require-cold-zonal}}, and distinct generic-mode output; the timed primary replay above used prepared authenticated zonal tables in release mode, while built-in self-tests and negative controls separately exercise selected guards.
+\end{enumerate}
+For historical reference only, an earlier split-$\QQ$ run (\code{verifier/verify_streaming.jl}) on a different host and verifier revision verified the same certificate in $15{,}800.8\,\text{s}$ ($4.389\,\text{h}$) with $381.25\,\text{GB}$ sampled final RSS; because the host, memory accounting, and verifier revision differed, we do not report a speedup ratio between those runs.
+
+\begin{table}[t]
+  \centering
+  \caption{Descriptive benchmark summaries for numerical interior-point solves (strictly outside the proof trust boundary) comparing nominal $159$-bit triple-double GPU runs ($1\times$ NVIDIA H100 SXM or A100-SXM4-80GB) against $64$-thread AMD EPYC 7642 CPU baselines running \texttt{ClusteredLowRankSolver.jl} v1.0.3 with Tomar's multithreaded hooks at $160$-bit solver setting (mixed arithmetic in \texttt{fastS\_oz.jl}). Measured per-iteration times are distinguished from implied ranges (total solve time divided by assumed iteration counts: $^*$~$90$--$110$ iterations for $\tau_5$; $^\dagger$~$110$--$120$ iterations for $A_6$).}
+  \label{tab:solver}
+  \footnotesize\setlength{\tabcolsep}{3.0pt}
+  \resizebox{\textwidth}{!}{\input{tables/tab_solver_and_bench.tex}}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig3_solver_bench.pdf}
+  \caption{Descriptive per-iteration interior-point timing summary (outside the proof trust boundary) comparing $64$-thread AMD EPYC 7642 CPU baselines and single-GPU nominal $159$-bit triple-double runs. Implied per-iteration ranges (total solve time divided by assumed iteration counts: $^*$~$90$--$110$ for $\tau_5$; $^\dagger$~$110$--$120$ for $A_6$) are plotted as vertical range bars rather than midpoints. On $A(6, \arccos(1/3))$ at $(14,20,20)$, Tomar's \texttt{fastS\_oz.jl} dimension guard rejects $s_{\max} = 1{,}040 > 811$ for its default eight $21$-bit digits, while $64$-thread EPYC Arb remains in Iteration~1 after $>9{,}326.52\,\text{s}$ at $368.74\,\text{GiB}$ RSS.}
+  \label{fig:solver_bench}
+\end{figure}
+
+\paragraph{Descriptive high-precision SDP solver benchmarks.}
+Table~\ref{tab:solver} and Figure~\ref{fig:solver_bench} archive descriptive timing records comparing our nominal $159$-bit triple-double GPU runs against $64$-thread AMD EPYC 7642 CPU baselines ($2.0\,\text{TiB}$ RAM, \texttt{ClusteredLowRankSolver.jl} v1.0.3 with Tomar's \texttt{v3} hooks at $160$-bit solver setting). Note that triple-double arithmetic provides nominal $159$-bit significand capacity rather than certified $48$-digit accuracy in the final iterate, and Tomar's CPU Ozaki-I Schur implementation (\texttt{fastS\_oz.jl}) uses mixed arithmetic even when the solver setting is $160$ bits. On the $\tau_5$ $(14, 16, 16)$ calibration, $64$-thread EPYC Arb (\texttt{fastschur.jl}) measured $833.6\,\text{s/iter}$ on iteration~2 (projecting $20.84$--$25.47\,\text{h}$ over $90$--$110$ iterations), while $64$-thread EPYC Ozaki-I (\texttt{fastS\_oz.jl}) measured $518.0\,\text{s/iter}$ median over $n = 9$ post-warmup iterations (mean $519.11\,\text{s}$, sample SD $11.52\,\text{s}$; projecting $12.95$--$15.83\,\text{h}$), compared with $1{,}030.95\,\text{s}$ total on $1\times$ H100 SXM (implying $9.37$--$11.46\,\text{s/iter}$ over $90$--$110$ iterations).
+
+On the target $A(6, \arccos(1/3))$ $(14, 20, 20)$ instance ($s_{\max} = 1{,}040$), Tomar's \texttt{fastS\_oz.jl:24--27,96} supports inner dimensions up to $811$ for its default eight $21$-bit digits and therefore rejected the instance with \texttt{AssertionError: inner dimension too large for exact digit products}. Falling back to $64$-thread EPYC Arb consumed $368.74\,\text{GiB}$ RSS ($386{,}648{,}836\,\text{KiB}$) and remained inside Iteration~1 at cutoff after $>9{,}326.52\,\text{s}$ ($10{,}011.0\,\text{s}$ elapsed minus $684.48\,\text{s}$ setup; a constant-iteration-time extrapolation over $115$ iterations corresponds to $12.41$ CPU-days). On $1\times$ A100-SXM4-80GB, the full solve took $18{,}727.76\,\text{s}$ (implying $156.06$--$170.25\,\text{s/iter}$ over $110$--$120$ iterations). A $6$-iteration parity run on $1\times$ H100 SXM measured $94.47\,\text{s}$ on iteration~1 and $95.47\,\text{s/iter}$ median over $n = 5$ post-warmup iterations (range $95.46$--$95.48\,\text{s}$, mean $95.468\,\text{s}$, sample SD $0.008\,\text{s}$; projecting $2.92$--$3.18\,\text{h}$ over $110$--$120$ iterations). Descriptively (comparing the censored CPU Iteration-1 duration against the $5$-iteration H100 post-warmup median), the ratio exceeds $97.6\times$ ($9{,}326.52 / 95.47 = 97.69$; or $>98.7\times$ against H100 Iteration~1). Raw solver traces are omitted because the solver lies strictly outside the proof trust boundary.
+
+\paragraph{Built-in self-tests and itemized negative controls.}
+Both verifiers pass their built-in \mbox{\code{--selftest-only}} suite (bit-exact $2{,}001$-digit quadratic forms using $10^{2000}+7$ and $10^{2000}+13$, symmetry, canonical inventory and extraneous-block rejection, strict $2$-line metadata checks, duplicate-flag rejection, and fail-closed perturbations). Across the seven perturbation types tested on the exact shipped \code{verifier/verify_streaming_zz.jl} (\texttt{bf634cea...}; $8/8$ runs rejected with exit status~$1$, logs archived in the companion repository---seven fast controls in the primary replay bundle and a dedicated eighth Constraint~4 $>200$-bit run archived separately in \code{data/shipped_big_sos4_control/}):
+\begin{enumerate}
+  \item \emph{Definiteness loss:} subtracting $10^{-6} I$ from \texttt{dense\_sos2\_1.txt} was rejected with ``\texttt{The matrix Any[:sos2, 1] was not positive definite}''.
+  \item \emph{Constraint~1 small-entry residual perturbation:} adding $+10^{-6}$ to \texttt{dense\_sos1.txt[1,1]} cleared all $138$ positive-definiteness checks ($98.4\,\text{s}$) and was rejected with ``\texttt{Constraint 1 is NOT zero!}''.
+  \item \emph{Constraint~4 $>200$-bit global-LCM $\ZZ$ residual perturbation (dedicated run):} adding $+10^{-30}$ exclusively to the $122{,}031$-bit entry $[23,23]$ of \texttt{dense\_sos4\_7\_5.txt} ($1/355$ files modified, verified entrywise against all $355$ extracted certificate hashes) cleared all $138$ positive-definiteness checks ($100.3\,\text{s}$), $138/138$ identity transforms, the $36{,}756$-digit global LCM $L_M$, and exact-zero Constraints~1--3 ($1.5\,\text{s}$, $12.5\,\text{s}$, $230.2\,\text{s}$), then entered the global-LCM $\ZZ$ path in Constraint~4 and rejected with ``\texttt{FAILED! Constraint 4 is NOT zero!}'' and \code{FINAL_STREAMING_VERIFY_OK=false} (\texttt{/usr/bin/time -v}: \texttt{1:16:27} = $4{,}587\,\text{s}$ wall, $245.39\,\text{GiB}$ / $257{,}308{,}712\,\text{KiB}$ \texttt{VmHWM}, $0$ swaps, exit~$1$; executed on a clean Linux host with $104$ logical CPUs, Intel Xeon Platinum 8272CL, $1.5\,\text{TiB}$ RAM, Julia $1.10.7$, $24$ threads, with all $10$ contemporaneous inputs hashed before execution: all five shipped verifier/environment/manifest files, the perturbation generator, \code{proof_a6_cos13_33.tgz}, \code{LasserreSphericalCodes.zip}, \code{zonal_6.tgz}, and all $355$ extracted certificate files).
+  \item \emph{Parameter mismatch:} passing \mbox{\code{--expect-n=7}} aborted with ``\texttt{Dimension mismatch: metadata n=6 != expected 7}''.
+  \item \emph{Altered zonal table:} flipping \texttt{pol-6-2-[0, 0]-0-0.txt} from $+1$ to $-1$ was rejected both in manifest mode (SHA-256 mismatch) and on a synthetic $d=(0,0,0)$ certificate claiming $A(6) \le 1$ in ambient mode (refusing an unauthenticated pre-existing cache).
+  \item \emph{Extraneous block addition:} a synthetic $358$-file archive adding a matched $79$th SOS triplet aborted with ``\texttt{Canonical SOS inventory mismatch on constraint 1}''.
+  \item \emph{Duplicate flag specification:} passing \mbox{\code{--expect-n=7} \code{--expect-n=6}} aborted with ``\texttt{Duplicate CLI flag rejected:} \mbox{\code{--expect-n}}''.
+\end{enumerate}
+In separate runs, unmodified \texttt{LasserreSphericalCodes.verify} independently rejected both the definiteness perturbation (\texttt{ok=false}, $233.76\,\text{s}$) and the Constraint~1 residual perturbation (\texttt{ok=false}, $4{,}564.41\,\text{s}$).
+
+\section*{Acknowledgments}
+
+The author thanks Tejasvi Singh Tomar for establishing the prior $(14, 16, 16)$ bound $A(6, \arccos(1/3)) \le 34$ and publishing the companion \texttt{v3} zonal polynomial tables, and thanks David de Laat, Nando Leijenhorst, and Willem H.\ H.\ de Muinck Keizer for developing and publicly archiving \texttt{LasserreSphericalCodes.jl} and \texttt{ClusteredLowRankSolver.jl}, which provide the symmetry-reduced four-point hierarchy and verification framework used in this work.
+
+\section*{Data and Code Availability}
+
+The standalone MIT-licensed verification repository (\url{https://github.com/krisselberg/spherical-code-a6-cert}, release tag \texttt{v1.0.0}; adapted verification routines retain MIT attribution to \cite{deLaatLeijenhorstdeMuinckKeizer2024Data}), pinned Julia $1.10.7$ lockfiles (\code{verifier/Project.toml}, \code{verifier/Manifest.toml}, \code{verifier/UPSTREAM_REVISIONS.md}), pinned $490$-file zonal manifest (\code{data/zonal_n6_expected_sha256.txt}), all $18$ SHA-256-verified uninterrupted shipped-verifier replay receipts, $10$ dedicated Constraint~4 $>200$-bit negative-control receipts (with $10/10$ contemporaneous input hashes), and $24$ archived cold-zonal-generation logs and pivot bounds, reproduction scripts (tested with Python $3.11$, pinned dependencies in \code{requirements.txt}, \texttt{pdftotext}, and \texttt{pdfTeX} / TeX Live $2026$), and exact rational certificate archive are archived for open release. Running \texttt{./reproduce.sh} locally rebuilds the manuscript, figures, tables, exact degree-$7$ LP certification, and archived-record audits; independently verifying the four polynomial identities and Arb ball Cholesky positive definiteness on the certificate requires the separate Julia command documented in \code{README.md}. The single certificate archive fits well below GitHub Releases' $2\,\text{GiB}$ per-asset limit with locked SHA-256 checksum (\code{CERTIFICATE_CHECKSUMS.sha256}):
+\begin{quote}\footnotesize\noindent
+\texttt{ca11dbc4ec256edf6eac6a93313bf1c32557434d8a1eeefe0fdb6e9305fdc99f}\\
+\texttt{proof\_a6\_cos13\_33.tgz} ($752{,}066{,}341$ bytes, $717.23\,\text{MiB}$ compressed; $1.608\,\text{GiB}$ uncompressed)
+\end{quote}
+In keeping with the strict separation between numerical candidate computation and independent proof verification, no proprietary solver source code is required to reproduce or verify Theorem~\ref{thm:a6}.
+
+\section*{Use of AI Assistance}
+
+The solver implementations, verification and plotting scripts, and manuscript text were developed with generative AI coding and writing assistance. All reported numerical results, tables, and figures were produced by compiling and executing those solvers and verification scripts directly on the author's workstation or cloud compute instances, and all analytical checks, benchmark comparisons, and scientific interpretations were reviewed and verified by the author.
+
+\bibliographystyle{plain}
+{\small \bibliography{references}}
+
+\end{document}

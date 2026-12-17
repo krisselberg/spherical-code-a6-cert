@@ -1,0 +1,12 @@
+[deps]
+ClusteredLowRankSolver = "cadeb640-247c-4e6d-a8b8-270aef5e1f95"
+IterTools = "c8e1da08-722c-5040-9ed9-7db0dc04731e"
+LasserreSphericalCodes = "261ef258-0e71-4c7a-b46c-9e05f866aba4"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
+
+[compat]
+ClusteredLowRankSolver = "=1.0.3"
+IterTools = "1.4 - 1.10"
+julia = "1.10"

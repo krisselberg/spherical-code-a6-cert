@@ -1,0 +1,9 @@
+Total files compared: 355
+Modified files count: 1 (354 byte-identical)
+Modified file: dense_sos4_7_5.txt
+  clean sha256:    95ff7df60c53625c1ae60b2ddedfb755d8c6ed830c04abe988cf298d4d6ab588
+  tampered sha256: 9abb1ad3127a1ed6b8de83f7d57ce42fe9e07383ce31289ab0e723f3dc18adce
+Matrix dims: 40x40
+Changed entries count: 1
+  entry [23,23]: orig bit_lengths=(num=122031, den=122030), exact_delta=1/1000000000000000000000000000000
+TAMPER_DIFF_VERIFIED=EXACT

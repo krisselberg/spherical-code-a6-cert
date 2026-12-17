@@ -1,0 +1,4 @@
+# Pinned Python dependencies for deterministic local figure, table, and manuscript reproduction
+numpy==1.26.4
+scipy==1.13.1
+matplotlib==3.9.2

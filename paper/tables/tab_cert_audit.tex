@@ -1,0 +1,21 @@
+\begin{tabular}{@{}ll@{}}
+\toprule
+Verification Property & Verified Result (Shipped Global-LCM $\mathbb{Z}$ Verifier) \\
+\midrule
+Hierarchy parameters $(n, \cos\theta, d_1, d_2, d_3)$ & $(6, 1/3, 14,20,20)$, $138$ blocks ($60$ irrep $+ 78$ SOS), $N_{\dim} = 13{,}705$, max block $1040 \times 1040$ \\
+Exact Dixon system / rounding time & $11{,}172 \times 11{,}731$, pseudoinverse $6.367\,\text{h}$ (total $11.526\,\text{h}$, $70.91\,\text{GB}$ RSS) \\
+Certificate archive & $1.608\,\text{GiB}$ uncomp.\ / $717.23\,\text{MiB}$ comp.\ ($355$ canonical files; $143$ $\mathbb{Q}_{\ge 0}$-multiples of $\mathcal{W}_k$: $25$ literal, $118$ scaled) \\
+Exact symmetry over $\mathbb{Q}$ ($M = M^{\mathsf{T}}$) & $138/138$ ($0$ asymmetric blocks) \\
+Polynomial exponents \& bit-packing & stored SOS exp.\ $\le 10$; product/zonal exp.\ $\le 20$ by degree; \texttt{pack\_ev} checks $[0, 128)$; weighted SOS deg.\ $\le 20$ \\
+Arb-ball Cholesky strict PD & $138/138$ passed ($217.8\,\text{s}$, all natural $LDL^{\mathsf{T}}$ pivot bounds $\ge 10^{-16}$) \\
+Basis transformation identity check & $138/138$ exact identity ($10.5\,\text{s}$) \\
+Cold zonal-table generation ($n=6, d_1=14$) & \textbf{$490/490$ OK} (\texttt{14:40:07} = $52{,}806.78\,\text{s}$ active across $2$ parts; App.~\ref{app:protocol}) \\
+Global big-denominator LCM $L_M$ & $36{,}754$ digits over entries with $>200$-bit num.\ or den.\ ($3{,}769$ distinct $>200$-bit den.; $3.12\,\text{s}$) \\
+Constraints 1 / 2 / 3 exact zero over $\mathbb{Q}$ & $1.1\,\text{s}$ / $16.6\,\text{s}$ / $251.5\,\text{s}$ \\
+Constraint 4 exact zero over $\mathbb{Q}$ & $3{,}244.2\,\text{s}$ (SOS $1{,}584.2\,\text{s}$, zonal $1{,}580.1\,\text{s}$, remainder $79.9\,\text{s}$; $D_{\mathrm{global}}$ $20$ digits) \\
+Symbolic verification wall clock \& memory & \textbf{$4{,}024.4\,\text{s}$} internal / \texttt{1:07:47} ($4{,}067\,\text{s}$) wall; \textbf{$248.87\,\text{GiB}$} \texttt{VmHWM} ($0$ swaps) \\
+Shipped verifier replay receipt & \texttt{bf634cea...} ($5/5$ recorded verifier/env/manifest hashes match; $1$ uninterrupted archived run; $490/490$ zonal auth) \\
+Perturbed-input negative controls & \textbf{$8/8$ rejected} across $7/7$ perturbation types ($7$ primary + $1$ dedicated C4 $>200$-bit, \texttt{1:16:27} / $245.39\,\text{GiB}$; + $2/2$ stock) \\
+Archive SHA-256 (prefix) & \texttt{ca11dbc4ec256edf...} ($138$-block pivots + $490$-file zonal manifest verified separately) \\
+\bottomrule
+\end{tabular}

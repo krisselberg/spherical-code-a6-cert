@@ -1,0 +1,259 @@
+FLINT threads: 24
+Loaded solfile [RSS=1.44 GB]
+Generating independent sets of cardinality 0... (0.000162497s)
+Generating independent sets of cardinality 1... (5.4002e-5s)
+Generating independent sets of cardinality 2... (2.795e-6s)
+Generating independent sets of cardinality 3... (3.2551e-5s)
+Generating independent sets of cardinality 4... (3.5076e-5s)
+Preparing zonalpolmat with lambda=[0, 0] and dimension=1... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[1, 0] and dimension=1... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[2, 0] and dimension=2... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[2, 1] and dimension=1... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[2, 2] and dimension=1... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[3, 0] and dimension=2... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[3, 1] and dimension=1... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[3, 2] and dimension=1... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[4, 0] and dimension=3... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[4, 1] and dimension=2... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[4, 2] and dimension=2... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[4, 3] and dimension=1... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[4, 4] and dimension=1... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[5, 0] and dimension=3... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[5, 1] and dimension=2... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[5, 2] and dimension=2... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[5, 3] and dimension=1... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[5, 4] and dimension=1... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[6, 0] and dimension=4... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[6, 1] and dimension=3... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[6, 2] and dimension=3... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[6, 3] and dimension=2... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[6, 4] and dimension=2... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[6, 5] and dimension=1... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[6, 6] and dimension=1... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[7, 0] and dimension=4... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[7, 1] and dimension=3... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[7, 2] and dimension=3... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[7, 3] and dimension=2... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[7, 4] and dimension=2... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[7, 5] and dimension=1... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[7, 6] and dimension=1... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[8, 0] and dimension=5... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[8, 1] and dimension=4... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[8, 2] and dimension=4... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[8, 3] and dimension=3... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[8, 4] and dimension=3... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[8, 5] and dimension=2... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[8, 6] and dimension=2... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[9, 0] and dimension=5... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[9, 1] and dimension=4... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[9, 2] and dimension=4... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[9, 3] and dimension=3... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[9, 4] and dimension=3... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[9, 5] and dimension=2... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[10, 0] and dimension=6... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[10, 1] and dimension=5... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[10, 2] and dimension=5... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[10, 3] and dimension=4... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[10, 4] and dimension=4... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[11, 0] and dimension=6... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[11, 1] and dimension=5... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[11, 2] and dimension=5... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[11, 3] and dimension=4... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[12, 0] and dimension=7... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[12, 1] and dimension=6... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[12, 2] and dimension=6... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[13, 0] and dimension=7... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[13, 1] and dimension=6... (n-files present, skipped)
+Preparing zonalpolmat with lambda=[14, 0] and dimension=8... (n-files present, skipped)
+exact problem built in 1087.2s [RSS=27.17 GB]
+  [redacted internal rounding recipe parameters]
+  prescreen: 138 of 138 blocks have lmin > 1.0e-40 (259.4s)
+Starting exact_solution... [RSS=27.18 GB]
+** Starting computation of basis transformations **
+  Block sos1 of size 1 x 1
+  Block [7, 6] of size 4 x 4
+  Block (:sos4, 12, 1) of size 5 x 5
+  Block [7, 5] of size 5 x 5
+  Block [6, 5] of size 5 x 5
+  Block [6, 6] of size 5 x 5
+  Block (:sos4, 8, 1) of size 5 x 5
+  Block [5, 4] of size 6 x 6
+  Block [4, 4] of size 7 x 7
+  Block [5, 3] of size 7 x 7
+  Block [4, 3] of size 7 x 7
+  Block [9, 5] of size 8 x 8
+  Block [8, 5] of size 8 x 8
+  Block [3, 2] of size 8 x 8
+  Block [8, 6] of size 8 x 8
+  Block [3, 1] of size 9 x 9
+  Block [2, 1] of size 9 x 9
+  Block [2, 2] of size 9 x 9
+  Block (:sos2, 2) of size 10 x 10
+  Block [7, 4] of size 10 x 10
+  Block [1, 0] of size 11 x 11
+  Block (:sos2, 1) of size 11 x 11
+  Block (:sos3, 4, 2) of size 11 x 11
+  Block [7, 3] of size 12 x 12
+  Block [6, 3] of size 12 x 12
+  Block [9, 4] of size 12 x 12
+  Block [6, 4] of size 12 x 12
+  Block [0, 0] of size 13 x 13
+  Block (:sos4, 11, 1) of size 13 x 13
+  Block (:sos4, 7, 1) of size 13 x 13
+  Block [5, 2] of size 14 x 14
+  Block [9, 3] of size 15 x 15
+  Block [8, 3] of size 15 x 15
+  Block [8, 4] of size 15 x 15
+  Block [4, 1] of size 16 x 16
+  Block (:sos3, 5, 2) of size 16 x 16
+  Block (:sos4, 12, 2) of size 16 x 16
+  Block [11, 3] of size 16 x 16
+  Block [10, 3] of size 16 x 16
+  Block [4, 2] of size 16 x 16
+  Block (:sos4, 8, 2) of size 16 x 16
+  Block [10, 4] of size 16 x 16
+  Block (:sos3, 3, 2) of size 16 x 16
+  Block [5, 1] of size 16 x 16
+  Block [7, 2] of size 18 x 18
+  Block [3, 0] of size 19 x 19
+  Block [9, 2] of size 20 x 20
+  Block [11, 2] of size 20 x 20
+  Block [6, 2] of size 21 x 21
+  Block [2, 0] of size 21 x 21
+  Block [7, 1] of size 21 x 21
+  Block [6, 1] of size 21 x 21
+  Block (:sos4, 12, 5) of size 22 x 22
+  Block (:sos4, 8, 5) of size 22 x 22
+  Block (:sos3, 2, 2) of size 23 x 23
+  Block [8, 2] of size 24 x 24
+  Block (:sos4, 8, 4) of size 24 x 24
+  Block [13, 1] of size 24 x 24
+  Block [12, 1] of size 24 x 24
+  Block [9, 1] of size 24 x 24
+  Block [8, 1] of size 24 x 24
+  Block (:sos4, 12, 4) of size 24 x 24
+  Block [12, 2] of size 24 x 24
+  Block [5, 0] of size 25 x 25
+  Block [11, 1] of size 25 x 25
+  Block [10, 1] of size 25 x 25
+  Block [10, 2] of size 25 x 25
+  Block [4, 0] of size 28 x 28
+  Block (:sos4, 8, 3) of size 29 x 29
+  Block (:sos4, 12, 3) of size 29 x 29
+  Block [13, 0] of size 29 x 29
+  Block (:sos4, 6, 1) of size 29 x 29
+  Block [7, 0] of size 29 x 29
+  Block (:sos3, 1, 2) of size 31 x 31
+  Block (:sos3, 4, 1) of size 31 x 31
+  Block [11, 0] of size 31 x 31
+  Block [9, 0] of size 31 x 31
+  Block [14, 0] of size 33 x 33
+  Block [6, 0] of size 33 x 33
+  Block [12, 0] of size 36 x 36
+  Block [8, 0] of size 36 x 36
+  Block [10, 0] of size 37 x 37
+  Block (:sos3, 4, 3) of size 39 x 39
+  Block (:sos4, 11, 2) of size 40 x 40
+  Block (:sos4, 7, 5) of size 40 x 40
+  Block (:sos4, 11, 5) of size 40 x 40
+  Block (:sos4, 7, 2) of size 40 x 40
+  Block (:sos3, 5, 1) of size 41 x 41
+  Block (:sos3, 3, 1) of size 41 x 41
+  Block (:sos4, 7, 4) of size 50 x 50
+  Block (:sos4, 11, 4) of size 50 x 50
+  Block (:sos3, 2, 1) of size 53 x 53
+  Block (:sos3, 3, 3) of size 54 x 54
+  Block (:sos3, 5, 3) of size 54 x 54
+  Block (:sos4, 10, 1) of size 57 x 57
+  Block (:sos4, 5, 1) of size 57 x 57
+  Block (:sos4, 11, 3) of size 63 x 63
+  Block (:sos4, 7, 3) of size 63 x 63
+  Block (:sos3, 1, 1) of size 67 x 67
+  Block (:sos4, 6, 5) of size 72 x 72
+  Block (:sos3, 2, 3) of size 72 x 72
+  Block (:sos4, 6, 2) of size 87 x 87
+  Block (:sos3, 1, 3) of size 94 x 94
+  Block (:sos4, 6, 4) of size 95 x 95
+  Block (:sos4, 2, 1) of size 103 x 103
+  Block (:sos4, 4, 1) of size 103 x 103
+  Block (:sos4, 9, 1) of size 103 x 103
+  Block (:sos4, 5, 5) of size 120 x 120
+  Block (:sos4, 10, 5) of size 120 x 120
+  Block (:sos4, 6, 3) of size 124 x 124
+  Block (:sos4, 5, 2) of size 171 x 171
+  Block (:sos4, 10, 4) of size 171 x 171
+  Block (:sos4, 5, 4) of size 171 x 171
+  Block (:sos4, 10, 2) of size 171 x 171
+  Block (:sos4, 3, 1) of size 179 x 179
+  Block (:sos4, 9, 5) of size 195 x 195
+  Block (:sos4, 4, 5) of size 195 x 195
+  Block (:sos4, 2, 5) of size 195 x 195
+  Block (:sos4, 10, 3) of size 228 x 228
+  Block (:sos4, 5, 3) of size 228 x 228
+  Block (:sos4, 2, 4) of size 292 x 292
+  Block (:sos4, 4, 4) of size 292 x 292
+  Block (:sos4, 9, 4) of size 292 x 292
+  Block (:sos4, 1, 1) of size 292 x 292
+  Block (:sos4, 3, 5) of size 306 x 306
+  Block (:sos4, 2, 2) of size 312 x 312
+  Block (:sos4, 4, 2) of size 312 x 312
+  Block (:sos4, 9, 2) of size 312 x 312
+  Block (:sos4, 2, 3) of size 395 x 395
+  Block (:sos4, 4, 3) of size 395 x 395
+  Block (:sos4, 9, 3) of size 395 x 395
+  Block (:sos4, 1, 5) of size 466 x 466
+  Block (:sos4, 3, 4) of size 475 x 475
+  Block (:sos4, 3, 2) of size 536 x 536
+  Block (:sos4, 3, 3) of size 654 x 654
+  Block (:sos4, 1, 4) of size 748 x 748
+  Block (:sos4, 1, 2) of size 878 x 878
+  Block (:sos4, 1, 3) of size 1040 x 1040
+** Finished computation of basis transformations (19.538620908s) **
+** Transforming the problem and the solution ** (6.003899912s)
+** Projection the solution into the affine space **
+  computing slacks() across 5 constraints with 24 Julia threads... [RSS=29.13 GB]
+    constraint 1/5 done in 1.12s [RSS=29.13 GB]
+    constraint 2/5 done in 0.22s [RSS=29.14 GB]
+    constraint 3/5 done in 3.13s [RSS=30.65 GB]
+    [c=4] block (:sos4, 2, 4) (s=292) done in 214.07s [RSS=109.39 GB]
+    [c=4] block (:sos4, 4, 2) (s=312) done in 215.37s [RSS=109.64 GB]
+    [c=4] block (:sos4, 4, 4) (s=292) done in 98.35s [RSS=72.98 GB]
+    [c=4] block (:sos4, 2, 2) (s=312) done in 104.26s [RSS=73.61 GB]
+    [c=4] block (:sos4, 3, 4) (s=475) done in 330.98s [RSS=71.6 GB]
+    [c=4] block (:sos4, 9, 4) (s=292) done in 54.97s [RSS=67.7 GB]
+    [c=4] block (:sos4, 10, 3) (s=228) done in 167.62s [RSS=67.22 GB]
+    [c=4] block (:sos4, 9, 2) (s=312) done in 223.49s [RSS=65.84 GB]
+    [c=4] block (:sos4, 5, 3) (s=228) done in 55.29s [RSS=65.52 GB]
+    [c=4] block (:sos4, 3, 5) (s=306) done in 90.65s [RSS=69.91 GB]
+    [c=4] block (:sos4, 1, 5) (s=466) done in 443.53s [RSS=73.81 GB]
+    [c=4] block (:sos4, 1, 1) (s=292) done in 204.78s [RSS=70.57 GB]
+    [c=4] block (:sos4, 9, 3) (s=395) done in 103.72s [RSS=72.33 GB]
+    [c=4] block (:sos4, 2, 3) (s=395) done in 158.21s [RSS=74.87 GB]
+    [c=4] block (:sos4, 4, 3) (s=395) done in 68.0s [RSS=75.62 GB]
+    [c=4] block (:sos4, 1, 3) (s=1040) done in 1145.31s [RSS=73.63 GB]
+    [c=4] block (:sos4, 1, 2) (s=878) done in 721.07s [RSS=79.37 GB]
+    [c=4] block (:sos4, 1, 4) (s=748) done in 669.42s [RSS=88.68 GB]
+    [c=4] block (:sos4, 3, 3) (s=654) done in 354.3s [RSS=90.03 GB]
+    [c=4] block (:sos4, 3, 2) (s=536) done in 254.08s [RSS=90.3 GB]
+    constraint 4/5 done in 3150.66s [RSS=90.81 GB]
+    constraint 5/5 done in 0.21s [RSS=90.47 GB]
+  incremental modular selection: rank 11058/11172, b not spanned (6183.8s)
+  (residual polynomials reused from the previous attempt) [RSS=63.08 GB]
+  incremental modular selection: rank 11161/11172, b not spanned (3657.9s)
+  (residual polynomials reused from the previous attempt) [RSS=69.17 GB]
+  incremental modular selection: rank 11170/11172, b not spanned (3982.9s)
+  (residual polynomials reused from the previous attempt) [RSS=70.32 GB]
+  incremental modular selection: rank 11171/11172, b not spanned (1834.7s)
+  (residual polynomials reused from the previous attempt) [RSS=70.57 GB]
+  incremental modular selection: rank 11172/11172, b spanned (1765.0s)
+  Constructing the linear system...  (residual polynomials reused from the previous attempt) [RSS=71.08 GB]
+ (211.587963873s)
+  Preprocessing to get an integer system... (5.566984224s)
+  Finding the pivots of A using RREF mod p... (76.313869924 12.899174265 s)
+  Solving the system of size 11172 x 11731 using the pseudoinverse... 22920.577540997s
+** Finished projection into affine space (41079.569220947s) **
+** Checking feasibility **
+The slacks are satisfied (checked or ensured by solving the system)
+Checking sdp constraints
+ done (105.643170185)
+ROUNDING success=true in 41494.5s [RSS=70.91 GB]

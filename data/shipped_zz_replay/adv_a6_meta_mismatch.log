@@ -1,0 +1,16 @@
+SELFTEST eval_sos_block_zz BIT-EXACT + SYMMETRY + CANONICAL-INVENTORY + METADATA + CLI + PINNED-MANIFEST + COLD-CACHE + FAIL-CLOSED PASSED!
+ERROR: LoadError: Dimension mismatch: metadata n=6 != expected 7
+Stacktrace:
+ [1] error(s::String)
+   @ Base ./error.jl:35
+ [2] parse_and_validate_metadata(lines::Vector{String}; expect_n::Int64, expect_costheta::Rational{BigInt}, expect_objective::Rational{BigInt}, expect_degrees::Tuple{Int64, Int64, Int64})
+   @ Main /work/a6/verifier/verify_streaming_zz.jl:560
+ [3] parse_and_validate_metadata
+   @ /work/a6/verifier/verify_streaming_zz.jl:544 [inlined]
+ [4] verify_streaming_zz(foldername::String; emit_pivots::Nothing, expect_n::Int64, expect_costheta::Rational{BigInt}, expect_objective::Rational{BigInt}, expect_degrees::Tuple{Int64, Int64, Int64}, zonal_sha256::String, require_cold_zonal::Bool, generic_mode::Bool)
+   @ Main /work/a6/verifier/verify_streaming_zz.jl:783
+ [5] main()
+   @ Main /work/a6/verifier/verify_streaming_zz.jl:1219
+ [6] top-level scope
+   @ /work/a6/verifier/verify_streaming_zz.jl:1236
+in expression starting at /work/a6/verifier/verify_streaming_zz.jl:1236

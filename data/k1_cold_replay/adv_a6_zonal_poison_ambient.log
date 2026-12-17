@@ -1,0 +1,19 @@
+SELFTEST eval_sos_block_zz BIT-EXACT + SYMMETRY + CANONICAL-INVENTORY + METADATA + CLI + FAIL-CLOSED PASSED!
+Metadata: n=6 Npoints=1//1 costheta=1//3 d1=0 d2=0 d3=0 [RSS=0.76 GiB]
+Loaded 5 dense blocks + 4 SOS polys (15 files, canonical inventory exact) in 0.2s [RSS=0.77 GiB]
+ERROR: LoadError: Refusing unauthenticated pre-existing zonal cache in cache/zonalstore/6 (490 files present); pass --zonal-sha256=<manifest> or run in an empty working directory
+Stacktrace:
+ [1] error(s::String)
+   @ Base ./error.jl:35
+ [2] verify_streaming_zz(foldername::String; emit_pivots::Nothing, expect_n::Nothing, expect_costheta::Nothing, expect_objective::Nothing, expect_degrees::Nothing, zonal_sha256::Nothing, require_cold_zonal::Bool, generic_mode::Bool)
+   @ Main ~/k1_run/verifier/verify_streaming_zz.jl:814
+ [3] main()
+   @ Main ~/k1_run/verifier/verify_streaming_zz.jl:1154
+ [4] top-level scope
+   @ ~/k1_run/verifier/verify_streaming_zz.jl:1167
+in expression starting at verifier/verify_streaming_zz.jl:1167
+Generating independent sets of cardinality 0... (2.151e-5s)
+Generating independent sets of cardinality 1... (1.3e-5s)
+Generating independent sets of cardinality 2... (1.633e-5s)
+Generating independent sets of cardinality 3... (1.896e-5s)
+Generating independent sets of cardinality 4... (2.0069e-5s)

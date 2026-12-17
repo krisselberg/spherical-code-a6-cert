@@ -1,0 +1,109 @@
+       Added `General` registry to ~/.julia/registries
+   Installed Adapt ────────────────── v4.8.1
+   Installed GPUArraysCore ────────── v0.1.6
+   Installed Antic_jll ────────────── v0.201.500+0
+   Installed IrrationalConstants ──── v0.2.7
+   Installed RowEchelon ───────────── v0.2.1
+   Installed RandomExtensions ─────── v0.4.4
+   Installed Arblib ───────────────── v0.8.1
+   Installed Revise ───────────────── v3.18.0
+   Installed JSON ─────────────────── v1.13.4
+   Installed LoweredCodeUtils ─────── v3.10.3
+   Installed FLINT_jll ────────────── v200.900.9+0
+   Installed Compiler ─────────────── v0.1.1
+   Installed IterTools ────────────── v1.10.0
+   Installed JLLWrappers ──────────── v1.8.0
+   Installed Parsers ──────────────── v3.0.6
+   Installed SpecialFunctions ─────── v2.9.2
+   Installed Richardson ───────────── v1.4.3
+   Installed JuliaInterpreter ─────── v0.12.4
+   Installed StaticArrays ─────────── v1.9.26
+   Installed Preferences ──────────── v1.6.1
+   Installed OrderedCollections ───── v2.0.3
+   Installed Calcium_jll ──────────── v0.401.100+0
+   Installed BlockDiagonals ───────── v0.1.42
+   Installed PrecompileTools ──────── v1.2.1
+   Installed ClusteredLowRankSolver ─ v1.0.3
+   Installed StaticArraysCore ─────── v1.4.5
+   Installed FiniteDifferences ────── v0.12.35
+   Installed OpenBLAS32_jll ───────── v0.3.24+0
+   Installed Arb_jll ──────────────── v200.2300.0+0
+   Installed VectorInterface ──────── v0.4.9
+   Installed CodeTracking ─────────── v3.0.2
+   Installed Combinatorics ────────── v1.1.0
+   Installed FillArrays ───────────── v1.19.0
+   Installed ChainRulesCore ───────── v1.26.10
+   Installed AbstractAlgebra ──────── v0.40.9
+   Installed OpenSpecFun_jll ──────── v0.5.6+0
+   Installed Memoize ──────────────── v0.4.4
+   Installed GenericLinearAlgebra ─── v0.3.19
+   Installed MacroTools ───────────── v0.5.17
+   Installed LogExpFunctions ──────── v1.0.6
+   Installed KrylovKit ────────────── v0.7.1
+   Installed DocStringExtensions ──── v0.10.2
+   Installed Nemo ─────────────────── v0.43.3
+   Installed StructUtils ──────────── v2.12.1
+  No Changes to `~/k1_run/verifier/Project.toml`
+  No Changes to `~/k1_run/verifier/Manifest.toml`
+Precompiling project...
+  ✓ Compiler
+  ✓ RowEchelon
+  ✓ Richardson
+  ✓ CompilerSupportLibraries_jll
+  ✓ OrderedCollections
+  ✓ VectorInterface
+  ✓ Adapt
+  ✓ IterTools
+  ✓ Combinatorics
+  ✓ GenericLinearAlgebra
+  ✓ StaticArraysCore
+  ✓ FillArrays
+  ✓ DocStringExtensions
+  ✓ Preferences
+  ✓ CodeTracking
+  ✓ StructUtils
+  ✓ Adapt → AdaptSparseArraysExt
+  ✓ IrrationalConstants
+  ✓ ChainRulesCore
+  ✓ PrecompileTools
+  ✓ JLLWrappers
+  ✓ StructUtils → StructUtilsStaticArraysCoreExt
+  ✓ FillArrays → FillArraysSparseArraysExt
+  ✓ LogExpFunctions
+  ✓ ChainRulesCore → ChainRulesCoreSparseArraysExt
+  ✓ OpenSpecFun_jll
+  ✓ OpenBLAS32_jll
+  ✓ RandomExtensions
+  ✓ MacroTools
+  ✓ FLINT_jll
+  ✓ Memoize
+  ✓ Arb_jll
+  ✓ LogExpFunctions → LogExpFunctionsChainRulesCoreExt
+  ✓ Antic_jll
+  ✓ Calcium_jll
+  ✓ SpecialFunctions
+  ✓ SpecialFunctions → SpecialFunctionsChainRulesCoreExt
+  ✓ StaticArrays
+  ✓ Adapt → AdaptStaticArraysExt
+  ✓ StaticArrays → StaticArraysChainRulesCoreExt
+  ✓ FillArrays → FillArraysStaticArraysExt
+  ✓ GPUArraysCore
+  ✓ FiniteDifferences
+  ✓ KrylovKit
+  ✓ BlockDiagonals
+  ✓ AbstractAlgebra
+  ✓ Parsers
+  ✓ Arblib
+  ✓ JuliaInterpreter
+  ✓ LoweredCodeUtils
+  ✓ Nemo
+  ✓ JSON
+  ✓ JSON → JSONSerializationExt
+  ✓ ClusteredLowRankSolver
+  ✓ Revise
+  ✓ LasserreSphericalCodes
+  56 dependencies successfully precompiled in 57 seconds. 7 already precompiled.
+  1 dependency had output during precompilation:
+┌ KrylovKit
+│  WARNING: using ChainRulesCore.add!! in module KrylovKit conflicts with an existing identifier.
+└  

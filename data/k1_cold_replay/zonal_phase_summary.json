@@ -1,0 +1,21 @@
+{
+  "irreps": 60,
+  "diag_count": 188,
+  "offdiag_count": 302,
+  "total_count": 490,
+  "workers": 96,
+  "failed": 0,
+  "part1_script": "run_cold_zonals.py",
+  "part1_files_completed": 487,
+  "part1_tasks_failed_disk_full": 3,
+  "part1_487_wall_sec": 27425.7,
+  "manual_gap_between_parts_min_approx": 24,
+  "part2_script": "finish_3_offdiag.py",
+  "part2_files_completed": 3,
+  "part2_3_wall_sec": 25381.08,
+  "combined_active_wall_sec": 52806.78,
+  "wall_clock_sec": 52806.78,
+  "task_elapsed_sum_sec": 374076.92,
+  "consolidated_release_generator": "verifier/generate_cold_zonals.py",
+  "note": "Part 1 (run_cold_zonals.py) generated 487/490 files in 27425.7s before the 120 GB host overlay filled with 117 GB of intermediate pol-2-* integrands and 3 off-diagonal tasks failed; after a ~24 min manual gap to prune 117 GB of completed intermediates, Part 2 (finish_3_offdiag.py) completed the remaining 3/490 off-diagonal files in 25381.08s. Combined active generation runtime across the 2 parts was 52806.78s (14h 40m 07s, excluding the ~24 min manual gap), followed by 490/490 OK sha256sum -c verification against data/zonal_n6_expected_sha256.txt (0ed18a4a...). verifier/generate_cold_zonals.py is the consolidated release generator combining Part 1 and Part 2 with a glob.escape fix for --prune-intermediates."
+}

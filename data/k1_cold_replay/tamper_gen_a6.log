@@ -1,0 +1,3 @@
+Created tampered copy ./tamper_work/proof_adv_pd (dense_sos2_1.txt diag -1//1000000)
+Created tampered copy ./tamper_work/proof_adv_res (dense_sos1.txt [1,1] +1//1000000)
+Created tampered copy ./tamper_work/proof_adv_big_sos4 (dense_sos4_7_5.txt [23,23] >200-bit entry +1//10^30)

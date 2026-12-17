@@ -1,0 +1,21 @@
+SELFTEST eval_sos_block_zz BIT-EXACT + SYMMETRY + CANONICAL-INVENTORY + METADATA + CLI + FAIL-CLOSED PASSED!
+Metadata: n=6 Npoints=3399//100 costheta=1//3 d1=14 d2=20 d3=20 [RSS=0.73 GiB]
+Loaded 138 dense blocks + 78 SOS polys (355 files, canonical inventory exact) in 291.8s [RSS=2.61 GiB]
+ERROR: LoadError: Zonal SHA-256 mismatch on pol-6-2-[0, 0]-0-0.txt: got 10743b566946a461d38dc3a9f66df068d186d0d5bc9963e7608e86a7063cb246, expected b17d810e3dccccab156d8955271616d58bb4d7511ba1ad86916cecc81deeb41e
+Stacktrace:
+ [1] error(s::String)
+   @ Base ./error.jl:35
+ [2] verify_zonal_dir_exact(n::Int64, expected_files::Set{String}, manifest::Dict{String, String})
+   @ Main ~/k1_run/verifier/verify_streaming_zz.jl:318
+ [3] verify_streaming_zz(foldername::String; emit_pivots::Nothing, expect_n::Int64, expect_costheta::Rational{BigInt}, expect_objective::Rational{BigInt}, expect_degrees::Tuple{Int64, Int64, Int64}, zonal_sha256::String, require_cold_zonal::Bool, generic_mode::Bool)
+   @ Main ~/k1_run/verifier/verify_streaming_zz.jl:817
+ [4] main()
+   @ Main ~/k1_run/verifier/verify_streaming_zz.jl:1154
+ [5] top-level scope
+   @ ~/k1_run/verifier/verify_streaming_zz.jl:1167
+in expression starting at verifier/verify_streaming_zz.jl:1167
+Generating independent sets of cardinality 0... (2.112e-5s)
+Generating independent sets of cardinality 1... (1.686e-5s)
+Generating independent sets of cardinality 2... (6.86e-6s)
+Generating independent sets of cardinality 3... (1.779e-5s)
+Generating independent sets of cardinality 4... (1.918e-5s)

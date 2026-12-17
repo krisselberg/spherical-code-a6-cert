@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.1.0",
+  "proof_a6_cos13_33.tgz": {
+    "archive": "proof_a6_cos13_33.tgz",
+    "sha256": "ca11dbc4ec256edf6eac6a93313bf1c32557434d8a1eeefe0fdb6e9305fdc99f",
+    "extract_root": "proofs/6_33",
+    "compressed_bytes": 752066341,
+    "uncompressed_bytes": 1727057239,
+    "file_count": 355,
+    "dense_block_count": 138,
+    "irrep_block_count": 60,
+    "sos_block_count": 78,
+    "sos_counts_by_k": {
+      "1": 1,
+      "2": 2,
+      "3": 15,
+      "4": 60
+    },
+    "transform_block_count": 138,
+    "poly_file_count": 78,
+    "prefactor_total_count": 143,
+    "prefactor_literal_count": 25,
+    "prefactor_scaled_count": 118,
+    "prefactor_counts_by_k": {
+      "1": 1,
+      "2": 2,
+      "3": 20,
+      "4": 120
+    },
+    "prefactor_literal_by_k": {
+      "1": 1,
+      "2": 2,
+      "3": 10,
+      "4": 12
+    },
+    "prefactor_scaled_by_k": {
+      "1": 0,
+      "2": 0,
+      "3": 10,
+      "4": 108
+    },
+    "prefactor_base_family_sizes_by_k": {
+      "1": 1,
+      "2": 2,
+      "3": 5,
+      "4": 12
+    },
+    "asymmetric_block_count": 0,
+    "non_identity_transform_count": 0,
+    "metadata": "codebound\n6 3399//100 1//3 14 20 20",
+    "objective_entry": "3399//100",
+    "dense_0_0_dim": 13,
+    "max_block_dim": 1040,
+    "max_poly_exp": 10,
+    "max_weighted_sos_deg": 20,
+    "total_matrix_entries": 5320005,
+    "small_entries_le200bit": 5300542,
+    "small_entries_on_1e24_grid": 5300267,
+    "small_entries_off_1e24_grid": 275,
+    "total_big_entries_gt200bit": 19463,
+    "sos4_big_entries_gt200bit": 12802,
+    "small_entry_pct": 99.634,
+    "unique_big_denominators_gt200bit": 3769,
+    "max_entry_chars": 73502,
+    "max_single_den_digits": 36752,
+    "global_lcm_digits": 36754
+  }
+}

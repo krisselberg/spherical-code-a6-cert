@@ -1,0 +1,23 @@
+	Command being timed: "julia --project=./verifier -t 24 ./verifier/verify_streaming_zz.jl ./unpacked/proofs/6_33 --zonal-sha256=./data/zonal_n6_expected_sha256.txt --expect-n=6 --expect-costheta=1//3 --expect-objective=3399//100 --expect-degrees=14,20,20 --emit-pivots=./out/a6_pivots_lo.json"
+	User time (seconds): 9496.10
+	System time (seconds): 572.50
+	Percent of CPU this job got: 247%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:07:47
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 260956036
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 149436775
+	Voluntary context switches: 7882255
+	Involuntary context switches: 48165
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 144
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

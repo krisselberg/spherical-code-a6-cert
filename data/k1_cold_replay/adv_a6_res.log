@@ -1,0 +1,17 @@
+SELFTEST eval_sos_block_zz BIT-EXACT + SYMMETRY + CANONICAL-INVENTORY + METADATA + CLI + FAIL-CLOSED PASSED!
+Metadata: n=6 Npoints=3399//100 costheta=1//3 d1=14 d2=20 d3=20 [RSS=0.71 GiB]
+Loaded 138 dense blocks + 78 SOS polys (355 files, canonical inventory exact) in 291.6s [RSS=2.72 GiB]
+Generating independent sets of cardinality 0... (2.364e-5s)
+Generating independent sets of cardinality 1... (1.771e-5s)
+Generating independent sets of cardinality 2... (7.39e-6s)
+Generating independent sets of cardinality 3... (1.522e-5s)
+Generating independent sets of cardinality 4... (1.959e-5s)
+Authenticated 490/490 pre-generated zonal polynomial files against SHA-256 manifest [RSS=2.72 GiB]
+Checking exact symmetry (M == M^T) and strict positive definiteness (Arb-ball Cholesky) on all 138 matrices... ALL 138 PASSED (127.8s) [RSS=3.79 GiB]
+Transforming matrices to original problem... done (138/138 exact identity, 9.4s) [RSS=4.39 GiB]
+Computed exact global big-denominator LCM L_M (36754 digits) in 2.2s [RSS=4.89 GiB]
+Using 490/490 SHA-256-authenticated zonal files (skipping compute_PS) [RSS=4.89 GiB]
+Verified 490/490 zonal files + trivial kernel == 1 before constraint evaluation [RSS=4.87 GiB]
+Checking exact polynomial constraint 1/4...
+ FAILED! Constraint 1 is NOT zero!
+FINAL_STREAMING_VERIFY_OK=false

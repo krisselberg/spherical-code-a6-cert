@@ -1,0 +1,158 @@
+\begin{thebibliography}{10}
+
+\bibitem{BachocVallentin2008}
+Christine Bachoc and Frank Vallentin.
+\newblock New upper bounds for kissing numbers from semidefinite programming.
+\newblock {\em Journal of the American Mathematical Society}, 21(3):909--924,
+  2008.
+
+\bibitem{CohnSphericalCodesArchive}
+Henry Cohn.
+\newblock Table of spherical codes.
+\newblock \url{https://spherical-codes.org/} and DSpace@MIT Data Set,
+  \url{https://dspace.mit.edu/handle/1721.1/153543}, 2024.
+
+\bibitem{CohndeLaatLeijenhorst2024}
+Henry Cohn, David de~Laat, and Nando Leijenhorst.
+\newblock Optimality of spherical codes via exact semidefinite programming
+  bounds.
+\newblock arXiv:2403.16874 [math.MG], 2024.
+
+\bibitem{deLaatLeijenhorstdeMuinckKeizer2024Data}
+David de~Laat, Nando~M. Leijenhorst, and Willem H.~H. de~Muinck~Keizer.
+\newblock Data for ``{O}ptimality and uniqueness of the {$D_4$} root system''
+  (\texttt{LasserreSphericalCodes.zip}).
+\newblock 4TU.ResearchData, Version~1, 2024.
+
+\bibitem{deLaatLeijenhorstdeMuinckKeizer2024}
+David de~Laat, Nando~M. Leijenhorst, and Willem H.~H. de~Muinck~Keizer.
+\newblock Optimality and uniqueness of the {$D_4$} root system.
+\newblock arXiv:2404.18794 [math.MG], 2024.
+
+\bibitem{deLaatVallentin2015}
+David de~Laat and Frank Vallentin.
+\newblock A semidefinite programming hierarchy for packing problems in discrete
+  geometry.
+\newblock {\em Mathematical Programming}, 151(2):529--553, 2015.
+
+\bibitem{DelsarteGoethalsSeidel1977}
+Philippe Delsarte, Jean-Marie Goethals, and Johan~Jacob Seidel.
+\newblock Spherical codes and designs.
+\newblock {\em Geometriae Dedicata}, 6(3):363--388, 1977.
+
+\bibitem{Dixon1982}
+John~D. Dixon.
+\newblock Exact solution of linear equations using $p$-adic expansions.
+\newblock {\em Numerische Mathematik}, 40(1):137--141, 1982.
+
+\bibitem{DostertdeLaatMoustrou2021}
+Maria Dostert, David de~Laat, and Philippe Moustrou.
+\newblock Exact semidefinite programming bounds for packing problems.
+\newblock {\em SIAM Journal on Optimization}, 31(2):1433--1458, 2021.
+
+\bibitem{EricsonZinoviev2001}
+Thomas Ericson and Victor Zinoviev.
+\newblock {\em Codes on Euclidean Spheres}, volume~63 of {\em North-Holland
+  Mathematical Library}.
+\newblock North-Holland, Amsterdam, 2001.
+
+\bibitem{FiekerHartHofmannJohansson2017}
+Claus Fieker, William Hart, Tommy Hofmann, and Fredrik Johansson.
+\newblock Nemo/{H}ecke: Computer algebra and number theory packages for the
+  {J}ulia programming language.
+\newblock In {\em Proceedings of the 2017 ACM International Symposium on
+  Symbolic and Algebraic Computation (ISSAC '17)}, pages 157--164. ACM, 2017.
+
+\bibitem{Johansson2017Arb}
+Fredrik Johansson.
+\newblock Arb: Efficient arbitrary-precision midpoint-radius interval
+  arithmetic.
+\newblock {\em IEEE Transactions on Computers}, 66(8):1281--1292, 2017.
+
+\bibitem{Kremer2026}
+Chance Kremer.
+\newblock Certified upper and lower bounds for kissing numbers across all open
+  dimensions 6--48.
+\newblock Calistra Labs,
+  \url{https://github.com/calistra-labs/calistra-math-proofs}, release
+  \texttt{kissing-wave5-l2sos-v1} (December 12, 2026), 2026.
+
+\bibitem{Lasserre2001}
+Jean~B. Lasserre.
+\newblock Global optimization with polynomials and the problem of moments.
+\newblock {\em SIAM Journal on Optimization}, 11(3):796--817, 2001.
+
+\bibitem{LeijenhorstdeLaat2024}
+Nando Leijenhorst and David de~Laat.
+\newblock Solving clustered low-rank semidefinite programs arising from
+  polynomial optimization.
+\newblock {\em Mathematical Programming Computation}, 16(3):503--534, 2024.
+
+\bibitem{Levenshtein1979}
+Vladimir~I. Levenshtein.
+\newblock On bounds for packings in $n$-dimensional {E}uclidean space.
+\newblock {\em Soviet Mathematics Doklady}, 20(2):417--421, 1979.
+
+\bibitem{MachadodeOliveiraFilho2018}
+Fabr{\'\i}cio~Caluza Machado and Fernando~M{\'a}rio de~Oliveira~Filho.
+\newblock Improving the semidefinite programming bound for the kissing number
+  by exploiting polynomial symmetry.
+\newblock {\em Experimental Mathematics}, 27(3):362--369, 2018.
+
+\bibitem{MittelmannVallentin2010}
+Hans~D. Mittelmann and Frank Vallentin.
+\newblock High-accuracy semidefinite programming bounds for kissing numbers.
+\newblock {\em Experimental Mathematics}, 19(2):175--179, 2010.
+
+\bibitem{Musin2008}
+Oleg~R. Musin.
+\newblock The kissing number in four dimensions.
+\newblock {\em Annals of Mathematics}, 168(1):1--32, 2008.
+
+\bibitem{OdlyzkoSloane1979}
+Andrew~M. Odlyzko and Neil J.~A. Sloane.
+\newblock New bounds on the number of unit spheres that can touch a unit sphere
+  in $n$ dimensions.
+\newblock {\em Journal of Combinatorial Theory, Series A}, 26(2):210--214,
+  1979.
+
+\bibitem{SchuttevanDerWaerden1953}
+Kurt Sch{\"u}tte and Bartel~Leendert van~der Waerden.
+\newblock Das {P}roblem der dreizehn {K}ugeln.
+\newblock {\em Mathematische Annalen}, 125:325--334, 1953.
+
+\bibitem{Tomar2026Hexagon}
+Tejasvi~Singh Tomar.
+\newblock The kissing numbers in dimensions five and seven are at most 43 and
+  132.
+\newblock Hexagon Preprint \texttt{hexagon:2611.00376v1},
+  \url{https://hexagonmath.org/2611.00376v1} (November 2026), 2026.
+
+\bibitem{Tomar2026v3}
+Tejasvi~Singh Tomar.
+\newblock The kissing numbers in dimensions five, six and seven are at most 43,
+  76 and 132.
+\newblock GitHub release \texttt{v3},
+  \url{https://github.com/tejasvi/kissing-numbers-lasserre/releases/tag/v3}
+  (November 12, 2026; incorporating the author's October 23, 2026
+  spherical-code bounds $A(4,\arccos(1/3))=14$, $A(5,\arccos(1/3))\le 22$, and
+  $A(6,\arccos(1/3))\le 34$), 2026.
+
+\bibitem{Tomar2026Cos13}
+Tejasvi~Singh Tomar.
+\newblock Spherical codes with minimal angle $\arccos(1/3)$ in dimensions four,
+  five and six.
+\newblock Preprint (October 23, 2026),
+  DOI~\mbox{\nolinkurl{10.5281/zenodo.23603435}}, 2026.
+
+\bibitem{vanLintSeidel1966}
+J.~H. van Lint and J.~J. Seidel.
+\newblock Equilateral point sets in elliptic geometry.
+\newblock {\em Indagationes Mathematicae (Proceedings)}, 69(3):335--348, 1966.
+
+\bibitem{Wang2009}
+Jeffrey Wang.
+\newblock Finding and investigating exact spherical codes.
+\newblock {\em Experimental Mathematics}, 18(2):249--256, 2009.
+
+\end{thebibliography}

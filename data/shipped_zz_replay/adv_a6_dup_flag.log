@@ -1,0 +1,11 @@
+ERROR: LoadError: Duplicate CLI flag rejected: --expect-n
+Stacktrace:
+ [1] error(s::String)
+   @ Base ./error.jl:35
+ [2] parse_cli_args(args::Vector{String})
+   @ Main /work/a6/verifier/verify_streaming_zz.jl:597
+ [3] main()
+   @ Main /work/a6/verifier/verify_streaming_zz.jl:1213
+ [4] top-level scope
+   @ /work/a6/verifier/verify_streaming_zz.jl:1236
+in expression starting at /work/a6/verifier/verify_streaming_zz.jl:1236

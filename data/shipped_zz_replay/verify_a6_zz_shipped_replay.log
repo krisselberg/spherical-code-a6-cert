@@ -1,0 +1,32 @@
+SELFTEST eval_sos_block_zz BIT-EXACT + SYMMETRY + CANONICAL-INVENTORY + METADATA + CLI + PINNED-MANIFEST + COLD-CACHE + FAIL-CLOSED PASSED!
+Metadata: n=6 Npoints=3399//100 costheta=1//3 d1=14 d2=20 d3=20 [RSS=0.76 GiB]
+Loaded 138 dense blocks + 78 SOS polys (355 files, canonical inventory exact) in 255.5s [RSS=2.88 GiB]
+Generating independent sets of cardinality 0... (2.477e-5s)
+Generating independent sets of cardinality 1... (1.369e-5s)
+Generating independent sets of cardinality 2... (8.77e-6s)
+Generating independent sets of cardinality 3... (2.381e-5s)
+Generating independent sets of cardinality 4... (2.845e-5s)
+Authenticated 490/490 pre-generated zonal polynomial files against SHA-256 manifest [RSS=2.88 GiB]
+Checking exact symmetry (M == M^T) and strict positive definiteness (Arb-ball Cholesky) on all 138 matrices... ALL 138 PASSED (217.8s) [RSS=4.36 GiB]
+Wrote certified 138-block natural LDL^T pivot lower bounds to ./out/a6_pivots_lo.json (min_pivot_lo=1/10000000000000000)
+Transforming matrices to original problem... done (138/138 exact identity, 10.5s) [RSS=4.71 GiB]
+Computed exact global big-denominator LCM L_M (36754 digits) in 3.12s [RSS=4.88 GiB]
+Using 490/490 SHA-256-authenticated zonal files (skipping compute_PS) [RSS=4.88 GiB]
+Verified 490/490 zonal files + trivial kernel == 1 before constraint evaluation [RSS=4.88 GiB]
+Checking exact polynomial constraint 1/4...
+  Constraint 1/4: EXACT ZERO! (1.1s) [RSS=4.82 GiB]
+Checking exact polynomial constraint 2/4...
+  Constraint 2/4: EXACT ZERO! (16.6s) [RSS=5.0 GiB]
+Checking exact polynomial constraint 3/4...
+  Constraint 3/4: EXACT ZERO! (251.5s) [RSS=7.53 GiB]
+Checking exact polynomial constraint 4/4...
+  [C4] SOS batch 1..12 / 60 done in 1326.6s (|big_terms|=221298, D_digits=6) [RSS=118.32 GiB]
+  [C4] SOS batch 13..24 / 60 done in 183.4s (|big_terms|=228643, D_digits=7) [RSS=95.47 GiB]
+  [C4] SOS batch 25..36 / 60 done in 49.6s (|big_terms|=228715, D_digits=7) [RSS=120.81 GiB]
+  [C4] SOS batch 37..48 / 60 done in 16.2s (|big_terms|=228721, D_digits=7) [RSS=124.06 GiB]
+  [C4] SOS batch 49..60 / 60 done in 8.4s (|big_terms|=228729, D_digits=7) [RSS=125.22 GiB]
+  [C4] Zonal operator done in 1580.1s (D_global digits=20) [RSS=246.53 GiB]
+  Constraint 4/4: EXACT ZERO! (3244.2s) [RSS=246.53 GiB]
+Verified that any spherical code with pairwise cosine at most 1//3 in dimension 6 contains at most 3399//100 points.
+TOTAL STREAMING ZZ EXACT VERIFY TIME: 4024.4s [Final RSS=146.99 GiB | Peak VmHWM=248.87 GiB]
+FINAL_STREAMING_VERIFY_OK=true

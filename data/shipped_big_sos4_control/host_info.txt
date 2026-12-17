@@ -1,0 +1,14 @@
+hostname=1d4a477cd033
+kernel=Linux 6.8.0-138-generic x86_64
+Architecture:                            x86_64
+CPU(s):                                  104
+Model name:                              Intel(R) Xeon(R) Platinum 8272CL CPU @ 2.60GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      26
+Socket(s):                               2
+CPU max MHz:                             3700.0000
+               total        used        free      shared  buff/cache   available
+Mem:           1.5Ti        13Gi       1.2Ti       165Mi       216Gi       1.4Ti
+Swap:             0B          0B          0B
+cgroup_memory_max=1083763064832
+julia=julia version 1.10.7

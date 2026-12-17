@@ -1,0 +1,11 @@
+SELFTEST eval_sos_block_zz BIT-EXACT + SYMMETRY + CANONICAL-INVENTORY + METADATA + CLI + FAIL-CLOSED PASSED!
+Metadata: n=6 Npoints=3399//100 costheta=1//3 d1=14 d2=20 d3=20 [RSS=0.72 GiB]
+Loaded 138 dense blocks + 78 SOS polys (355 files, canonical inventory exact) in 299.0s [RSS=2.58 GiB]
+Generating independent sets of cardinality 0... (2.29e-5s)
+Generating independent sets of cardinality 1... (1.833e-5s)
+Generating independent sets of cardinality 2... (6.54e-6s)
+Generating independent sets of cardinality 3... (1.643e-5s)
+Generating independent sets of cardinality 4... (2.1579e-5s)
+Authenticated 490/490 pre-generated zonal polynomial files against SHA-256 manifest [RSS=2.58 GiB]
+Checking exact symmetry (M == M^T) and strict positive definiteness (Arb-ball Cholesky) on all 138 matrices... FAILED! The matrix Any[:sos2, 1] was not positive definite
+FINAL_STREAMING_VERIFY_OK=false

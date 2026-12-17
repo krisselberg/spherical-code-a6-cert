@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.pyc
+release_assets/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz

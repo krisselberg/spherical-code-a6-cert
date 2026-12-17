@@ -1,0 +1,13 @@
+hostname=b14c6332e7e3
+kernel=Linux 6.8.0-147-generic x86_64
+Architecture:                            x86_64
+CPU(s):                                  256
+Model name:                              AMD EPYC 7662 64-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      64
+Socket(s):                               2
+CPU max MHz:                             2154.2959
+               total        used        free      shared  buff/cache   available
+Mem:           2.0Ti       133Gi       1.1Ti       6.2Gi       753Gi       1.8Ti
+Swap:          8.0Gi        38Mi       8.0Gi
+julia=julia version 1.10.7

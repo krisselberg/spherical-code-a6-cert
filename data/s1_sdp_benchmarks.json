@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.1.0",
+  "description": "Reconciled server-CPU (64-thread AMD EPYC 7642) vs. single-GPU (NVIDIA A100-SXM4-80GB and H100-SXM-80GB) summary benchmark records with per-iteration timings for high-precision (~159-160 bit) four-point Lasserre Level-2 SDP candidate discovery. The entire discovery layer sits strictly outside the mathematical proof trust boundary.",
+  "cpu_hardware": {
+    "model": "2x AMD EPYC 7642 48-Core Processor (192 logical CPUs, pinned to 64 threads)",
+    "ram_tib": 2.0,
+    "precision_bits": 160,
+    "software": "ClusteredLowRankSolver.jl v1.0.3 + Tomar v3 multithreaded hooks (fastschur.jl / fastS_oz.jl)"
+  },
+  "gpu_hardware": {
+    "a100": "1x NVIDIA A100-SXM4-80GB (80 GiB HBM2e)",
+    "h100": "1x NVIDIA H100 80GB HBM3 (81559 MiB, compute capability 9.0, 1980 MHz)",
+    "precision_bits": 159
+  },
+  "instances": {
+    "cal_u1a_n5_14_16": {
+      "label": "K_5 calibration (14,16,16)",
+      "n": 5,
+      "costheta": "1/2",
+      "hierarchy": [14, 16, 16],
+      "m_constraints": 3901,
+      "n_blocks": 136,
+      "epyc64_arb": {
+        "schur_mode": "arb",
+        "blas_threads": 1,
+        "iter_dts_sec": [790.4, 833.6],
+        "iter1_sec": 790.4,
+        "iter2_sec": 833.6,
+        "post_warmup_sec_per_iter": 833.6,
+        "projected_full_90_110_hr": [20.84, 25.47]
+      },
+      "epyc64_ozaki": {
+        "schur_mode": "ozaki_cpu",
+        "blas_threads": 64,
+        "iters_completed": 10,
+        "total_wall_sec": 5259.43,
+        "iter_dts_sec": [431.5, 518.0, 533.3, 526.6, 517.1, 537.4, 506.5, 506.3, 507.2, 519.6],
+        "iter1_sec": 431.5,
+        "post_warmup_n": 9,
+        "post_warmup_median_sec": 518.0,
+        "post_warmup_mean_sec": 519.11,
+        "post_warmup_stdev_sec": 11.52,
+        "projected_full_90_110_hr": [12.95, 15.83]
+      },
+      "h100_sxm": {
+        "full_solve_sec": 1030.95,
+        "pobj": 44.35472675936,
+        "implied_sec_per_iter_90_110": [9.37, 11.46],
+        "speedup_vs_epyc64_ozaki_90_110": [45.22, 55.27],
+        "speedup_vs_epyc64_arb_90_110": [72.77, 88.94]
+      }
+    },
+    "a6_cos13_14_20": {
+      "label": "A(6, arccos(1/3)) target (14,20,20)",
+      "n": 6,
+      "costheta": "1/3",
+      "hierarchy": [14, 20, 20],
+      "m_constraints": 11171,
+      "n_blocks": 138,
+      "K_dim": 13705,
+      "s_max": 1040,
+      "epyc64_ozaki": {
+        "schur_mode": "ozaki_cpu",
+        "blas_threads": 64,
+        "status": "FAILED_DIMENSION_GUARD",
+        "error": "AssertionError: inner dimension too large for exact digit products (fastS_oz.jl:96)",
+        "max_supported_s_max": 811,
+        "observed_s_max": 1040
+      },
+      "epyc64_arb": {
+        "schur_mode": "arb",
+        "blas_threads": 1,
+        "status": "STILL_IN_ITER_1_AT_CUTOFF",
+        "total_elapsed_sec": 10011.0,
+        "load_sec": 122.08,
+        "precompute_sec": 162.8,
+        "solvesdp_setup_sec": 399.6,
+        "setup_sec": 684.48,
+        "iter1_lower_bound_sec": 9326.52,
+        "observed_rss_kib": 386648836,
+        "observed_rss_gib": 368.74,
+        "projected_full_115_days_const_iter1": 12.41
+      },
+      "a100_sxm4": {
+        "full_solve_sec": 18727.76,
+        "pobj": 33.904526691295,
+        "dobj": 33.904526498913,
+        "implied_sec_per_iter_110_120": [156.06, 170.25]
+      },
+      "h100_sxm_parity": {
+        "iters_logged": 6,
+        "iter_dts_sec": [94.47, 95.46, 95.47, 95.46, 95.48, 95.47],
+        "iter1_sec": 94.47,
+        "post_warmup_n": 5,
+        "post_warmup_median_sec": 95.47,
+        "post_warmup_mean_sec": 95.468,
+        "post_warmup_min_sec": 95.46,
+        "post_warmup_max_sec": 95.48,
+        "post_warmup_stdev_sec": 0.008,
+        "projected_full_110_120_hr": [2.92, 3.18],
+        "speedup_vs_a100_110_120": [1.63, 1.78],
+        "iter1_speedup_lower_bound_vs_epyc64_arb_median": 97.69,
+        "iter1_speedup_lower_bound_vs_epyc64_arb_iter1": 98.72
+      }
+    }
+  }
+}

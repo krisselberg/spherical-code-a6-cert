@@ -1,0 +1,15 @@
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Instance & Hardware / Backend & Degrees & Primal Obj. & Rel.\ Gap & Per-Iter (Meas./Imp.) & Full / Status \\
+\midrule
+$\tau_5$ (cal.) & 64t EPYC (Arb, 160b) & $(14,16,16)$ & --- & --- & $833.6\,\text{s}$ (it.\ 2) & Proj.\ $20.84$--$25.47\,\text{h}^*$ \\
+$\tau_5$ (cal.) & 64t EPYC (Ozaki-I, mix.) & $(14,16,16)$ & --- & --- & $518.0\,\text{s}$ (med.) & Proj.\ $12.95$--$15.83\,\text{h}^*$ \\
+$\tau_5$ (cal.) & $1\times$ H100 (nom.\ 159b) & $(14,16,16)$ & $44.35472676$ & $9.491 \times 10^{-9}$ & $9.37$--$11.46\,\text{s}^*$ (imp.) & $1030.95\,\text{s}$ ($17.18\,\text{m}$) \\
+\midrule
+$A_6(\frac{1}{3})$ & $1\times$ H100 (nom.\ 159b) & $(14,18,18)$ & $34.0451807$ & $2.697 \times 10^{-9}$ & --- & $3022.79\,\text{s}$ ($50.38\,\text{m}$) \\
+$A_6(\frac{1}{3})$ & 64t EPYC (Ozaki-I, mix.) & $(14,20,20)$ & --- & --- & Dim.\ guard & Rejected ($s_{\max}=1040>811$) \\
+$A_6(\frac{1}{3})$ & 64t EPYC (Arb, 160b) & $(14,20,20)$ & --- & --- & $>9326.52\,\text{s}$ (it.\ 1) & Censored @ $368.74\,\text{GiB}$ \\
+$A_6(\frac{1}{3})$ & $1\times$ A100 (nom.\ 159b) & $(14,20,20)$ & $33.9045267$ & $2.837 \times 10^{-9}$ & $156.06$--$170.25\,\text{s}^\dagger$ (imp.) & $18727.76\,\text{s}$ ($5.202\,\text{h}$) \\
+$A_6(\frac{1}{3})$ & $1\times$ H100 (parity, 159b) & $(14,20,20)$ & --- & --- & $95.47\,\text{s}$ (med.) & Proj.\ $2.92$--$3.18\,\text{h}^\dagger$ \\
+\bottomrule
+\end{tabular}

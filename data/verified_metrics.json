@@ -1,0 +1,785 @@
+{
+  "schema_version": "1.1.0",
+  "delsarte_lp_baseline_a6": {
+    "n": 6,
+    "costheta_rational": "1/3",
+    "degree": 20,
+    "grid_nodes": 4000,
+    "polynomial_degree": 7,
+    "nonzero_gegenbauer_degrees": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "lp_certified_common_denominator": 1000000,
+    "lp_certified_coefficients": {
+      "0": "1/1",
+      "1": "5412081/1000000",
+      "2": "5659581/500000",
+      "3": "12759133/1000000",
+      "4": "651007/100000",
+      "7": "164859/250000"
+    },
+    "numerical_lp_optimum": 37.6595,
+    "numerical_lp_optimum_scope": "4,000-node degree-20 discretized grid LP",
+    "certified_exact_rational": true,
+    "bernstein_subdivision_leaves": 13,
+    "bound_rational": "18829941/500000",
+    "bound_float": 37.659882,
+    "integer_upper_bound": 37
+  },
+  "calibration_n5_14_16_16": {
+    "n": 5,
+    "costheta": "1/2",
+    "hierarchy": [
+      14,
+      16,
+      16
+    ],
+    "status_code": 0,
+    "pobj": 44.35472675936,
+    "dobj": 44.354725917384,
+    "gap": 9.491e-09,
+    "P_err": 6.501e-30,
+    "d_err": 5.496e-35,
+    "solve_sec": 1030.95,
+    "tomar_2026_ref": 44.3547,
+    "abs_diff_vs_tomar": 2.676e-05
+  },
+  "a6_cos13_14_18_18_intermediate": {
+    "n": 6,
+    "costheta": "1/3",
+    "hierarchy": [
+      14,
+      18,
+      18
+    ],
+    "status_code": 0,
+    "certified_exact": false,
+    "pobj": 34.045180695297,
+    "dobj": 34.045180511654,
+    "gap": 2.697e-09,
+    "P_err": 2.407e-29,
+    "d_err": 9.323e-30,
+    "solve_sec": 3022.79
+  },
+  "theorem_a6_cos13": {
+    "n": 6,
+    "costheta": "1/3",
+    "hierarchy": [
+      14,
+      20,
+      20
+    ],
+    "lower_bound": 32,
+    "prior_three_point_upper_bound": 35,
+    "prior_upper_bound": 34,
+    "prior_tomar_hierarchy": [
+      14,
+      16,
+      16
+    ],
+    "prior_tomar_14_16_16_sdp": 34.2444,
+    "prior_tomar_14_16_16_cert": "349/10",
+    "new_upper_bound": 33,
+    "certified_rational_bound": "3399//100",
+    "certified_decimal_bound": 33.99,
+    "solver": {
+      "status_code": 0,
+      "pobj": 33.904526691295,
+      "dobj": 33.904526498913,
+      "gap": 2.837e-09,
+      "P_err": 6.54e-30,
+      "d_err": 3.849e-27,
+      "solve_sec": 18727.76,
+      "hardware": "1x NVIDIA A100-SXM4-80GB"
+    },
+    "rounding": {
+      "linear_system_rows": 11172,
+      "linear_system_cols": 11731,
+      "dixon_pseudoinverse_sec": 22920.577540997,
+      "max_sos4_block_size": 1040,
+      "rounding_success": true,
+      "rounding_total_sec": 41494.5,
+      "rounding_final_rss_val": 70.91,
+      "rounding_final_rss_unit": "GB"
+    },
+    "verification_shipped_zz": {
+      "log_file": "verify_a6_zz_shipped_replay.log",
+      "selftest_passed": true,
+      "zonal_manifest_authenticated": true,
+      "n": 6,
+      "certified_bound_rational": "3399//100",
+      "costheta_rational": "1//3",
+      "d1": 14,
+      "d2": 20,
+      "d3": 20,
+      "n_blocks": 138,
+      "load_sec": 255.5,
+      "psd_passed_blocks": 138,
+      "psd_cholesky_sec": 217.8,
+      "psd_rss_val": 4.36,
+      "psd_rss_unit": "GiB",
+      "identity_transforms": "138/138",
+      "transform_sec": 10.5,
+      "constraints": {
+        "c1": {
+          "exact_zero": true,
+          "sec": 1.1,
+          "rss_val": 4.82,
+          "rss_unit": "GiB"
+        },
+        "c2": {
+          "exact_zero": true,
+          "sec": 16.6,
+          "rss_val": 5.0,
+          "rss_unit": "GiB"
+        },
+        "c3": {
+          "exact_zero": true,
+          "sec": 251.5,
+          "rss_val": 7.53,
+          "rss_unit": "GiB"
+        },
+        "c4": {
+          "exact_zero": true,
+          "sec": 3244.2,
+          "rss_val": 246.53,
+          "rss_unit": "GiB"
+        }
+      },
+      "total_verify_sec": 4024.4,
+      "final_rss_val": 146.99,
+      "rss_unit": "GiB",
+      "sampled_peak_rss_val": 246.53,
+      "peak_vmhwm_gib": 248.87,
+      "verified_ok": true,
+      "verified_statement": "Verified that any spherical code with pairwise cosine at most 1//3 in dimension 6 contains at most 3399//100 points.",
+      "global_lcm_digits": 36754,
+      "global_lcm_sec": 3.12,
+      "c4_sos_batch_count": 5,
+      "c4_sos_total_sec": 1584.2,
+      "c4_zonal_sec": 1580.1,
+      "c4_other_sec": 79.9,
+      "c4_d_global_digits": 20,
+      "c4_sos_peak_rss_gib": 125.22,
+      "c4_sos_final_rss_gib": 125.22,
+      "c4_big_monomial_terms": 228729,
+      "verifier_sha256": "bf634cea09932d368f27a7af4cf7358650fd2b3e62af4fd857f0789265e49945",
+      "recorded_input_hashes_matched": 5,
+      "inputs_exact_sha256_match": true,
+      "archived_uninterrupted_runs": 1,
+      "hygiene_scan_personal_path_hits": 0,
+      "hygiene_scan_scope": "personal home, workspace, and credential paths excluded; generic /work/ container paths and container hostname remain in raw logs",
+      "zonal_tables_authenticated": 490,
+      "time_v": {
+        "user_sec": 9496.1,
+        "sys_sec": 572.5,
+        "wall_clock_str": "1:07:47",
+        "wall_clock_sec": 4067.0,
+        "max_rss_kib": 260956036,
+        "max_rss_gib": 248.87,
+        "swaps": 0,
+        "exit_status": 0
+      },
+      "combined_cold_zonal_plus_shipped_verify_sec": 56873.78
+    },
+    "shipped_big_sos4_control": {
+      "bundle_dir": "data/shipped_big_sos4_control",
+      "verifier": "verify_streaming_zz.jl",
+      "verifier_sha256": "bf634cea09932d368f27a7af4cf7358650fd2b3e62af4fd857f0789265e49945",
+      "contemporaneous_input_hashes_matched": 10,
+      "contemporaneous_inputs_sha256": {
+        "verifier/Project.toml": "460449f67f6e75634019bc052d3e7274c796ef92df81aeee7473a8aaf691429f",
+        "verifier/Manifest.toml": "f7bdde156235abe0248004b42c51d1c20f086bffe8dc742876706e0f61f1a8c3",
+        "verifier/verify_streaming_zz.jl": "bf634cea09932d368f27a7af4cf7358650fd2b3e62af4fd857f0789265e49945",
+        "verifier/verify_streaming.jl": "092d8e09d30a0ecc876befad56c79e49ff85b6b21bd69df68984a2cf5405485d",
+        "verifier/make_tampered_certificate.jl": "abdb81d0b4f688161b307664c6ebcfe591d4430f957b80dd3205b4aa6b95842c",
+        "data/zonal_n6_expected_sha256.txt": "0ed18a4ab7fffdd1be9848a62d3642f8c0694941c26bafa2267f831c277f24ac",
+        "proof_a6_cos13_33.tgz": "ca11dbc4ec256edf6eac6a93313bf1c32557434d8a1eeefe0fdb6e9305fdc99f",
+        "LasserreSphericalCodes.zip": "2f806fac9f5f8644c53f9ad1590d920d346b61549d5d8860729ae6125a7568cc",
+        "zonal_6.tgz": "43018e609bc31e64f60deeef58cd2b0ebc9b0bf5c1d1a449b2fc0761e28987f5",
+        "extracted_355_sha256.txt": "bce383bbd729a6a056da5e8cf2703a0de571e55b1d2c2a47baf9cfe60ea3da88"
+      },
+      "extracted_certificate_files_hashed": 355,
+      "zonal_tables_authenticated": 490,
+      "selftest_passed": true,
+      "tamper_diff": {
+        "total_files_compared": 355,
+        "modified_files_count": 1,
+        "unchanged_files_count": 354,
+        "modified_file": "dense_sos4_7_5.txt",
+        "clean_sha256": "95ff7df60c53625c1ae60b2ddedfb755d8c6ed830c04abe988cf298d4d6ab588",
+        "tampered_sha256": "9abb1ad3127a1ed6b8de83f7d57ce42fe9e07383ce31289ab0e723f3dc18adce",
+        "matrix_dims": [
+          40,
+          40
+        ],
+        "entry": [
+          23,
+          23
+        ],
+        "orig_num_bits": 122031,
+        "orig_den_bits": 122030,
+        "exact_delta": "1/1000000000000000000000000000000"
+      },
+      "n_blocks": 138,
+      "load_sec": 260.5,
+      "psd_passed_blocks": 138,
+      "psd_cholesky_sec": 100.3,
+      "identity_transforms": "138/138",
+      "transform_sec": 7.7,
+      "global_lcm_digits": 36756,
+      "global_lcm_sec": 1.88,
+      "constraints_exact_zero": {
+        "c1": {
+          "exact_zero": true,
+          "sec": 1.5,
+          "rss_gib": 4.92
+        },
+        "c2": {
+          "exact_zero": true,
+          "sec": 12.5,
+          "rss_gib": 5.09
+        },
+        "c3": {
+          "exact_zero": true,
+          "sec": 230.2,
+          "rss_gib": 6.85
+        }
+      },
+      "c4_sos_batch_count": 5,
+      "c4_sos_total_sec": 1670.6,
+      "c4_zonal_sec": 2145.4,
+      "c4_d_global_digits": 20,
+      "c4_zonal_rss_gib": 243.65,
+      "c4_big_monomial_terms": 228729,
+      "rejected": true,
+      "exit_code": 1,
+      "reason": "FAILED! Constraint 4 is NOT zero!",
+      "time_v": {
+        "user_sec": 9371.15,
+        "sys_sec": 1108.82,
+        "wall_clock_str": "1:16:27",
+        "wall_clock_sec": 4587.0,
+        "max_rss_kib": 257308712,
+        "max_rss_gib": 245.39,
+        "swaps": 0,
+        "exit_status": 1
+      },
+      "timestamps": {
+        "start_utc": "2026-12-17T01:11:38Z",
+        "end_utc": "2026-12-17T02:28:05Z",
+        "rc": 1
+      },
+      "hygiene_scan_personal_path_hits": 0
+    },
+    "cold_zonal_phase_a": {
+      "irreps": 60,
+      "diag_count": 188,
+      "offdiag_count": 302,
+      "total_count": 490,
+      "workers": 96,
+      "failed": 0,
+      "part1_script": "run_cold_zonals.py",
+      "part1_files_completed": 487,
+      "part1_tasks_failed_disk_full": 3,
+      "part1_487_wall_sec": 27425.7,
+      "manual_gap_between_parts_min_approx": 24,
+      "part2_script": "finish_3_offdiag.py",
+      "part2_files_completed": 3,
+      "part2_3_wall_sec": 25381.08,
+      "combined_active_wall_sec": 52806.78,
+      "wall_clock_sec": 52806.78,
+      "task_elapsed_sum_sec": 374076.92,
+      "consolidated_release_generator": "verifier/generate_cold_zonals.py",
+      "note": "Part 1 (run_cold_zonals.py) generated 487/490 files in 27425.7s before the 120 GB host overlay filled with 117 GB of intermediate pol-2-* integrands and 3 off-diagonal tasks failed; after a ~24 min manual gap to prune 117 GB of completed intermediates, Part 2 (finish_3_offdiag.py) completed the remaining 3/490 off-diagonal files in 25381.08s. Combined active generation runtime across the 2 parts was 52806.78s (14h 40m 07s, excluding the ~24 min manual gap), followed by 490/490 OK sha256sum -c verification against data/zonal_n6_expected_sha256.txt (0ed18a4a...). verifier/generate_cold_zonals.py is the consolidated release generator combining Part 1 and Part 2 with a glob.escape fix for --prune-intermediates.",
+      "wall_clock_str": "14:40:07",
+      "part2_time_v": {
+        "user_sec": 63206.98,
+        "sys_sec": 3395.69,
+        "wall_clock_str": "7:03:07",
+        "wall_clock_sec": 25387.0,
+        "max_rss_kib": 17819852,
+        "max_rss_gib": 16.99,
+        "swaps": 0,
+        "exit_status": 0
+      },
+      "sha256_verified_ok": 490,
+      "sha256_failed": 0
+    },
+    "verification_k1_cold_zz_archive": {
+      "log_file": "verify_a6_zz_cold_replay.log",
+      "selftest_passed": true,
+      "zonal_manifest_authenticated": true,
+      "n": 6,
+      "certified_bound_rational": "3399//100",
+      "costheta_rational": "1//3",
+      "d1": 14,
+      "d2": 20,
+      "d3": 20,
+      "n_blocks": 138,
+      "load_sec": 301.9,
+      "psd_passed_blocks": 138,
+      "psd_cholesky_sec": 237.2,
+      "psd_rss_val": 4.57,
+      "psd_rss_unit": "GiB",
+      "identity_transforms": "138/138",
+      "transform_sec": 10.5,
+      "constraints": {
+        "c1": {
+          "exact_zero": true,
+          "sec": 2.2,
+          "rss_val": 5.12,
+          "rss_unit": "GiB"
+        },
+        "c2": {
+          "exact_zero": true,
+          "sec": 18.3,
+          "rss_val": 5.19,
+          "rss_unit": "GiB"
+        },
+        "c3": {
+          "exact_zero": true,
+          "sec": 283.8,
+          "rss_val": 7.58,
+          "rss_unit": "GiB"
+        },
+        "c4": {
+          "exact_zero": true,
+          "sec": 4067.0,
+          "rss_val": 230.61,
+          "rss_unit": "GiB"
+        }
+      },
+      "total_verify_sec": 4955.9,
+      "final_rss_val": 138.8,
+      "rss_unit": "GiB",
+      "sampled_peak_rss_val": 230.61,
+      "peak_vmhwm_gib": 230.96,
+      "verified_ok": true,
+      "verified_statement": "Verified that any spherical code with pairwise cosine at most 1//3 in dimension 6 contains at most 3399//100 points.",
+      "global_lcm_digits": 36754,
+      "global_lcm_sec": 2.22,
+      "c4_sos_batch_count": 5,
+      "c4_sos_total_sec": 1639.4,
+      "c4_zonal_sec": 2317.3,
+      "c4_other_sec": 110.3,
+      "c4_d_global_digits": 20,
+      "c4_sos_peak_rss_gib": 126.44,
+      "c4_sos_final_rss_gib": 109.85,
+      "c4_big_monomial_terms": 228729,
+      "verifier_sha256": "1bd8f294e30aedc9aae6dd11cc3177ea02459a61287c68f58693c0a73781f236",
+      "cold_zonal_tables_regenerated": 490,
+      "archived_controls_rejected": 7,
+      "time_v": {
+        "user_sec": 10011.18,
+        "sys_sec": 1162.88,
+        "wall_clock_str": "1:23:24",
+        "wall_clock_sec": 5004.0,
+        "max_rss_kib": 242178524,
+        "max_rss_gib": 230.96,
+        "swaps": 0,
+        "exit_status": 0
+      },
+      "total_cold_sequential_wall_sec": 57810.78
+    },
+    "verification_v1_split_qq": {
+      "log_file": "verify_a6_streaming.log",
+      "selftest_passed": true,
+      "zonal_manifest_authenticated": false,
+      "n": 6,
+      "certified_bound_rational": "3399//100",
+      "costheta_rational": "1//3",
+      "d1": 14,
+      "d2": 20,
+      "d3": 20,
+      "n_blocks": 138,
+      "load_sec": 228.9,
+      "psd_passed_blocks": 138,
+      "psd_cholesky_sec": 100.1,
+      "psd_rss_val": 3.64,
+      "psd_rss_unit": "GB",
+      "identity_transforms": "138/138",
+      "transform_sec": 6.6,
+      "constraints": {
+        "c1": {
+          "exact_zero": true,
+          "sec": 53.1,
+          "rss_val": 4.74,
+          "rss_unit": "GB"
+        },
+        "c2": {
+          "exact_zero": true,
+          "sec": 182.4,
+          "rss_val": 6.66,
+          "rss_unit": "GB"
+        },
+        "c3": {
+          "exact_zero": true,
+          "sec": 717.0,
+          "rss_val": 10.85,
+          "rss_unit": "GB"
+        },
+        "c4": {
+          "exact_zero": true,
+          "sec": 14505.9,
+          "rss_val": 381.25,
+          "rss_unit": "GB"
+        }
+      },
+      "total_verify_sec": 15800.8,
+      "final_rss_val": 381.25,
+      "rss_unit": "GB",
+      "sampled_peak_rss_val": 381.25,
+      "peak_vmhwm_gib": null,
+      "verified_ok": true,
+      "verified_statement": "Verified that any spherical code with pairwise cosine at most 1//3 in dimension 6 contains at most 3399//100 points."
+    },
+    "zz_vs_v1_comparison": {
+      "c1": {
+        "v1_sec": 53.1,
+        "zz_sec": 1.1,
+        "speedup": 48.3,
+        "speedup_incl_lcm_setup": 12.6
+      },
+      "c2": {
+        "v1_sec": 182.4,
+        "zz_sec": 16.6,
+        "speedup": 11.0
+      },
+      "c3": {
+        "v1_sec": 717.0,
+        "zz_sec": 251.5,
+        "speedup": 2.9
+      },
+      "c4": {
+        "v1_sec": 14505.9,
+        "zz_sec": 3244.2,
+        "speedup": 4.5
+      },
+      "c1_to_c3_combined_speedup_incl_lcm": 3.5,
+      "symbolic_verify_speedup_internal": 3.93,
+      "comparison_scope": "archival internal timer record only (different hosts/revisions; no cross-host speedup reported in paper)"
+    },
+    "archive": {
+      "sha256": "ca11dbc4ec256edf6eac6a93313bf1c32557434d8a1eeefe0fdb6e9305fdc99f",
+      "extract_root": "proofs/6_33",
+      "compressed_bytes": 752066341,
+      "uncompressed_bytes": 1727057239,
+      "file_count": 355,
+      "dense_block_count": 138,
+      "irrep_block_count": 60,
+      "sos_block_count": 78,
+      "sos_counts_by_k": {
+        "1": 1,
+        "2": 2,
+        "3": 15,
+        "4": 60
+      },
+      "prefactor_total_count": 143,
+      "prefactor_literal_count": 25,
+      "prefactor_scaled_count": 118,
+      "prefactor_counts_by_k": {
+        "1": 1,
+        "2": 2,
+        "3": 20,
+        "4": 120
+      },
+      "prefactor_literal_by_k": {
+        "1": 1,
+        "2": 2,
+        "3": 10,
+        "4": 12
+      },
+      "prefactor_scaled_by_k": {
+        "1": 0,
+        "2": 0,
+        "3": 10,
+        "4": 108
+      },
+      "prefactor_base_family_sizes_by_k": {
+        "1": 1,
+        "2": 2,
+        "3": 5,
+        "4": 12
+      },
+      "asymmetric_block_count": 0,
+      "non_identity_transform_count": 0,
+      "dense_0_0_dim": 13,
+      "max_block_dim": 1040,
+      "max_poly_exp": 10,
+      "max_weighted_sos_deg": 20,
+      "total_matrix_entries": 5320005,
+      "small_entries_le200bit": 5300542,
+      "small_entries_on_1e24_grid": 5300267,
+      "small_entries_off_1e24_grid": 275,
+      "total_big_entries_gt200bit": 19463,
+      "sos4_big_entries_gt200bit": 12802,
+      "small_entry_pct": 99.634,
+      "unique_big_denominators_gt200bit": 3769,
+      "max_entry_chars": 73502,
+      "max_single_den_digits": 36752,
+      "global_lcm_digits": 36754
+    },
+    "natural_ldl_pivots": {
+      "block_count": 138,
+      "min_pivot_lo": "1/10000000000000000",
+      "all_pivots_ge_1e_16": true,
+      "sha256": "60fd9e342d2838d347048c8ffe3330fa244204a555e051c9f31fb2c9d5fbc7f8",
+      "byte_identical_to_archived_cold_replay": true
+    }
+  },
+  "s1_sdp_benchmarks": {
+    "schema_version": "1.1.0",
+    "description": "Reconciled server-CPU (64-thread AMD EPYC 7642) vs. single-GPU (NVIDIA A100-SXM4-80GB and H100-SXM-80GB) summary benchmark records with per-iteration timings for high-precision (~159-160 bit) four-point Lasserre Level-2 SDP candidate discovery. The entire discovery layer sits strictly outside the mathematical proof trust boundary.",
+    "cpu_hardware": {
+      "model": "2x AMD EPYC 7642 48-Core Processor (192 logical CPUs, pinned to 64 threads)",
+      "ram_tib": 2.0,
+      "precision_bits": 160,
+      "software": "ClusteredLowRankSolver.jl v1.0.3 + Tomar v3 multithreaded hooks (fastschur.jl / fastS_oz.jl)"
+    },
+    "gpu_hardware": {
+      "a100": "1x NVIDIA A100-SXM4-80GB (80 GiB HBM2e)",
+      "h100": "1x NVIDIA H100 80GB HBM3 (81559 MiB, compute capability 9.0, 1980 MHz)",
+      "precision_bits": 159
+    },
+    "instances": {
+      "cal_u1a_n5_14_16": {
+        "label": "K_5 calibration (14,16,16)",
+        "n": 5,
+        "costheta": "1/2",
+        "hierarchy": [
+          14,
+          16,
+          16
+        ],
+        "m_constraints": 3901,
+        "n_blocks": 136,
+        "epyc64_arb": {
+          "schur_mode": "arb",
+          "blas_threads": 1,
+          "iter_dts_sec": [
+            790.4,
+            833.6
+          ],
+          "iter1_sec": 790.4,
+          "iter2_sec": 833.6,
+          "post_warmup_sec_per_iter": 833.6,
+          "projected_full_90_110_hr": [
+            20.84,
+            25.47
+          ]
+        },
+        "epyc64_ozaki": {
+          "schur_mode": "ozaki_cpu",
+          "blas_threads": 64,
+          "iters_completed": 10,
+          "total_wall_sec": 5259.43,
+          "iter_dts_sec": [
+            431.5,
+            518.0,
+            533.3,
+            526.6,
+            517.1,
+            537.4,
+            506.5,
+            506.3,
+            507.2,
+            519.6
+          ],
+          "iter1_sec": 431.5,
+          "post_warmup_n": 9,
+          "post_warmup_median_sec": 518.0,
+          "post_warmup_mean_sec": 519.11,
+          "post_warmup_stdev_sec": 11.52,
+          "projected_full_90_110_hr": [
+            12.95,
+            15.83
+          ]
+        },
+        "h100_sxm": {
+          "full_solve_sec": 1030.95,
+          "pobj": 44.35472675936,
+          "implied_sec_per_iter_90_110": [
+            9.37,
+            11.46
+          ],
+          "speedup_vs_epyc64_ozaki_90_110": [
+            45.22,
+            55.27
+          ],
+          "speedup_vs_epyc64_arb_90_110": [
+            72.77,
+            88.94
+          ]
+        }
+      },
+      "a6_cos13_14_20": {
+        "label": "A(6, arccos(1/3)) target (14,20,20)",
+        "n": 6,
+        "costheta": "1/3",
+        "hierarchy": [
+          14,
+          20,
+          20
+        ],
+        "m_constraints": 11171,
+        "n_blocks": 138,
+        "K_dim": 13705,
+        "s_max": 1040,
+        "epyc64_ozaki": {
+          "schur_mode": "ozaki_cpu",
+          "blas_threads": 64,
+          "status": "FAILED_DIMENSION_GUARD",
+          "error": "AssertionError: inner dimension too large for exact digit products (fastS_oz.jl:96)",
+          "max_supported_s_max": 811,
+          "observed_s_max": 1040
+        },
+        "epyc64_arb": {
+          "schur_mode": "arb",
+          "blas_threads": 1,
+          "status": "STILL_IN_ITER_1_AT_CUTOFF",
+          "total_elapsed_sec": 10011.0,
+          "load_sec": 122.08,
+          "precompute_sec": 162.8,
+          "solvesdp_setup_sec": 399.6,
+          "setup_sec": 684.48,
+          "iter1_lower_bound_sec": 9326.52,
+          "observed_rss_kib": 386648836,
+          "observed_rss_gib": 368.74,
+          "projected_full_115_days_const_iter1": 12.41
+        },
+        "a100_sxm4": {
+          "full_solve_sec": 18727.76,
+          "pobj": 33.904526691295,
+          "dobj": 33.904526498913,
+          "implied_sec_per_iter_110_120": [
+            156.06,
+            170.25
+          ]
+        },
+        "h100_sxm_parity": {
+          "iters_logged": 6,
+          "iter_dts_sec": [
+            94.47,
+            95.46,
+            95.47,
+            95.46,
+            95.48,
+            95.47
+          ],
+          "iter1_sec": 94.47,
+          "post_warmup_n": 5,
+          "post_warmup_median_sec": 95.47,
+          "post_warmup_mean_sec": 95.468,
+          "post_warmup_min_sec": 95.46,
+          "post_warmup_max_sec": 95.48,
+          "post_warmup_stdev_sec": 0.008,
+          "projected_full_110_120_hr": [
+            2.92,
+            3.18
+          ],
+          "speedup_vs_a100_110_120": [
+            1.63,
+            1.78
+          ],
+          "iter1_speedup_lower_bound_vs_epyc64_arb_median": 97.69,
+          "iter1_speedup_lower_bound_vs_epyc64_arb_iter1": 98.72,
+          "iter1_speedup_floor_1dec_vs_median": 97.6,
+          "iter1_speedup_floor_1dec_vs_iter1": 98.7
+        }
+      }
+    }
+  },
+  "adversarial_tamper_tests": {
+    "shipped_zz_psd_tamper": {
+      "log_file": "shipped_zz_replay/adv_a6_pd.log",
+      "verifier": "verify_streaming_zz.jl",
+      "tamper": "-1//1000000 * I on dense_sos2_1.txt",
+      "exit_code": 1,
+      "rejected": true,
+      "reason": "The matrix Any[:sos2, 1] was not positive definite"
+    },
+    "shipped_zz_residual_tamper": {
+      "log_file": "shipped_zz_replay/adv_a6_res.log",
+      "verifier": "verify_streaming_zz.jl",
+      "tamper": "+1//1000000 on dense_sos1.txt [1,1]",
+      "exit_code": 1,
+      "pd_check_sec": 98.4,
+      "rejected": true,
+      "reason": "Constraint 1 is NOT zero!"
+    },
+    "shipped_zz_metadata_mismatch": {
+      "log_file": "shipped_zz_replay/adv_a6_meta_mismatch.log",
+      "verifier": "verify_streaming_zz.jl",
+      "tamper": "--expect-n=7 against n=6 certificate",
+      "exit_code": 1,
+      "rejected": true,
+      "reason": "Dimension mismatch: metadata n=6 != expected 7"
+    },
+    "shipped_zz_zonal_poison_manifest": {
+      "log_file": "shipped_zz_replay/adv_a6_zonal_poison_manifest.log",
+      "verifier": "verify_streaming_zz.jl",
+      "tamper": "cached pol-6-2-[0, 0]-0-0.txt flipped +1 -> -1 with --zonal-sha256",
+      "exit_code": 1,
+      "rejected": true,
+      "reason": "Zonal SHA-256 mismatch on pol-6-2-[0, 0]-0-0.txt: got 41fa53d45e295cf64d4e18db818265c67221c1b8fb008b9384902c2d665c3811, expected b17d810e3dccccab156d8955271616d58bb4d7511ba1ad86916cecc81deeb41e"
+    },
+    "shipped_zz_zonal_poison_ambient": {
+      "log_file": "shipped_zz_replay/adv_a6_zonal_poison_ambient.log",
+      "verifier": "verify_streaming_zz.jl",
+      "tamper": "synthetic d=(0,0,0) A(6)<=1 witness with poisoned ambient cache (+1 -> -1)",
+      "exit_code": 1,
+      "rejected": true,
+      "reason": "Refusing unauthenticated pre-existing zonal cache in cache/zonalstore/6 (490 files present); pass --zonal-sha256=<manifest> or run in an empty working directory"
+    },
+    "shipped_zz_extra_files_358": {
+      "log_file": "shipped_zz_replay/adv_a6_extra_files_358.log",
+      "verifier": "verify_streaming_zz.jl",
+      "tamper": "358-file synthetic archive (79th matched SOS triplet)",
+      "exit_code": 1,
+      "rejected": true,
+      "reason": "Canonical SOS inventory mismatch on constraint 1: expected 1 canonical blocks, got 2 (missing=0, extra=1)"
+    },
+    "shipped_zz_dup_flag": {
+      "log_file": "shipped_zz_replay/adv_a6_dup_flag.log",
+      "verifier": "verify_streaming_zz.jl",
+      "tamper": "duplicate CLI flag --expect-n=7 --expect-n=6",
+      "exit_code": 1,
+      "rejected": true,
+      "reason": "Duplicate CLI flag rejected: --expect-n"
+    },
+    "shipped_zz_big_sos4_c4": {
+      "log_file": "shipped_big_sos4_control/adv_a6_big_sos4.log",
+      "verifier": "verify_streaming_zz.jl",
+      "tamper": "+1/1000000000000000000000000000000 on >200-bit entry [23,23] (122031-bit num) of dense_sos4_7_5.txt",
+      "exit_code": 1,
+      "pd_check_sec": 100.3,
+      "wall_clock_str": "1:16:27",
+      "wall_clock_sec": 4587.0,
+      "max_rss_gib": 245.39,
+      "contemporaneous_input_hashes_matched": 10,
+      "rejected": true,
+      "reason": "FAILED! Constraint 4 is NOT zero!"
+    },
+    "a6_stock_psd_tamper": {
+      "log_file": "logs/adv1_a6.log",
+      "verifier": "LasserreSphericalCodes.verify (unmodified)",
+      "tamper": "-1//1000000 * I on dense_sos2_1.txt",
+      "rejected": true,
+      "reason": "The matrix Any[:sos2, 1] was not positive definite",
+      "elapsed_sec": 233.76
+    },
+    "a6_stock_residual_tamper": {
+      "log_file": "logs/adv2_a6.log",
+      "verifier": "LasserreSphericalCodes.verify (unmodified)",
+      "tamper": "+1//1000000 on dense_sos1.txt [1,1]",
+      "rejected": true,
+      "reason": "Constraint 1 is not satisfied",
+      "elapsed_sec": 4564.41
+    }
+  }
+}

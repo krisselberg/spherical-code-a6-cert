@@ -1,0 +1,17 @@
+SELFTEST eval_sos_block_zz BIT-EXACT + SYMMETRY + CANONICAL-INVENTORY + METADATA + CLI + FAIL-CLOSED PASSED!
+Metadata: n=6 Npoints=3399//100 costheta=1//3 d1=14 d2=20 d3=20 [RSS=0.76 GiB]
+ERROR: LoadError: Canonical SOS inventory mismatch on constraint 1: expected 1 canonical blocks, got 2 (missing=0, extra=1)
+Stacktrace:
+ [1] error(s::String)
+   @ Base ./error.jl:35
+ [2] validate_block_inventory(matrices::Dict{Any, Any}, transformations::Dict{Any, Any}, sos_matrices::Vector{Dict{Any, Any}}, irreps::Vector{Vector{Int64}}; file_count::Int64, generic_mode::Bool)
+   @ Main ~/k1_run/verifier/verify_streaming_zz.jl:224
+ [3] validate_block_inventory
+   @ ~/k1_run/verifier/verify_streaming_zz.jl:202 [inlined]
+ [4] verify_streaming_zz(foldername::String; emit_pivots::Nothing, expect_n::Int64, expect_costheta::Rational{BigInt}, expect_objective::Rational{BigInt}, expect_degrees::Tuple{Int64, Int64, Int64}, zonal_sha256::String, require_cold_zonal::Bool, generic_mode::Bool)
+   @ Main ~/k1_run/verifier/verify_streaming_zz.jl:773
+ [5] main()
+   @ Main ~/k1_run/verifier/verify_streaming_zz.jl:1154
+ [6] top-level scope
+   @ ~/k1_run/verifier/verify_streaming_zz.jl:1167
+in expression starting at verifier/verify_streaming_zz.jl:1167
